@@ -24,7 +24,7 @@ export function Navbar() {
           </span>
           <span className="truncate font-display text-[18px] font-semibold tracking-tight text-mist sm:text-[19px]">
             <span className="sm:hidden">Safe Path</span>
-            <span className="hidden sm:inline">GBV SafeReport</span>
+            <span className="hidden sm:inline">GBV Support</span>
           </span>
         </Link>
 

@@ -17,7 +17,6 @@ import { StatCard } from "@/components/dashboard/StatCard";
 import { Topbar } from "@/components/dashboard/Topbar";
 import { TrendChart } from "@/components/dashboard/TrendChart";
 import { getDashboardStats, type DashboardStats } from "@/lib/dashboard-data";
-import { listQueries, type StoredQuery } from "@/lib/query-store";
 
 const incidentLabels: Record<string, string> = {
   physical: "Physical violence",
@@ -30,16 +29,14 @@ const incidentLabels: Record<string, string> = {
 
 export default function DashboardOverviewPage() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
-  const [queries, setQueries] = useState<StoredQuery[]>([]);
   const [error, setError] = useState("");
 
   useEffect(() => {
     let active = true;
-    Promise.all([getDashboardStats(), listQueries()])
-      .then(([nextStats, nextQueries]) => {
+    getDashboardStats()
+      .then((nextStats) => {
         if (!active) return;
         setStats(nextStats);
-        setQueries(nextQueries.slice(0, 4));
       })
       .catch((err) => {
         if (!active) return;
@@ -163,10 +160,10 @@ export default function DashboardOverviewPage() {
               </Link>
             </div>
             <div className="mt-4 divide-y divide-ink/6">
-              {queries.length === 0 && (
+              {stats.recentQueries.length === 0 && (
                 <p className="py-6 text-center text-[12.5px] text-ink/35">No inquiries yet.</p>
               )}
-              {queries.map((query) => (
+              {stats.recentQueries.map((query) => (
                 <div key={query.id} className="flex items-center justify-between gap-3 py-3">
                   <div className="min-w-0">
                     <p className="truncate text-[13px] font-medium text-midnight">{query.name}</p>

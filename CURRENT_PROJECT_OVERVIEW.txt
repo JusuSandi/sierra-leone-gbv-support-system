@@ -1,0 +1,162 @@
+ONLINE GBV SUPPORT SYSTEM — CURRENT PROJECT OVERVIEW
+Generated: 07/18/2026 18:25:19
+Project path: C:\gbv-reporting-system\app
+
+==================================================
+1. GIT STATUS
+==================================================
+ M next.config.ts
+ M package-lock.json
+ M package.json
+ M src/app/(auth)/login/page.tsx
+ M src/app/(public)/page.tsx
+ M src/app/(public)/report/page.tsx
+ M src/app/(public)/track/page.tsx
+ M src/app/api/auth/route.ts
+ M src/app/api/dashboard/stats/route.ts
+ M src/app/api/notifications/route.ts
+ M src/app/api/queries/[queryId]/route.ts
+ M src/app/api/queries/route.ts
+ M src/app/api/referrals/route.ts
+ M src/app/api/reports/[reportId]/route.ts
+ M src/app/api/reports/[reportId]/track/route.ts
+ M src/app/api/reports/route.ts
+ M src/app/api/users/route.ts
+ M src/app/dashboard/cases/[code]/page.tsx
+ M src/app/dashboard/cases/page.tsx
+ M src/app/dashboard/officers/page.tsx
+ M src/app/dashboard/page.tsx
+ M src/app/dashboard/queries/page.tsx
+ M src/app/dashboard/services/page.tsx
+ M src/app/dashboard/settings/page.tsx
+ M src/app/globals.css
+ M src/app/layout.tsx
+ M src/components/about/AboutCTA.tsx
+ M src/components/about/AboutFAQ.tsx
+ M src/components/about/AboutHero.tsx
+ M src/components/about/MissionSection.tsx
+ M src/components/about/ObjectivesAccordion.tsx
+ M src/components/about/ResearchInsights.tsx
+ M src/components/about/Roadmap.tsx
+ M src/components/about/SDGStrip.tsx
+ M src/components/about/SystemsCarousel.tsx
+ M src/components/assistance/AssistanceCTA.tsx
+ M src/components/assistance/AssistanceFAQ.tsx
+ M src/components/assistance/AssistanceHero.tsx
+ M src/components/assistance/HotlineBar.tsx
+ M src/components/assistance/ServiceDirectory.tsx
+ M src/components/assistance/data.ts
+ M src/components/contact/ContactChannels.tsx
+ M src/components/contact/ContactFAQ.tsx
+ M src/components/contact/ContactForm.tsx
+ M src/components/contact/ContactHero.tsx
+ M src/components/dashboard/CasesTable.tsx
+ M src/components/dashboard/DonutChart.tsx
+ M src/components/dashboard/Sidebar.tsx
+ M src/components/forms/ReportWizard.tsx
+ M src/components/forms/report/StepAboutSurvivor.tsx
+ M src/components/forms/report/StepIncident.tsx
+ M src/components/forms/report/StepReview.tsx
+ M src/components/forms/report/StepSuccess.tsx
+ D src/components/forms/report/StepSucess.tsx
+ M src/components/forms/report/StepSupport.tsx
+ M src/components/forms/report/StepWelcome.tsx
+ M src/components/forms/report/types.ts
+ M src/components/home/ActionCards.tsx
+ M src/components/home/FAQ.tsx
+ M src/components/home/FinalCTA.tsx
+ M src/components/home/Hero.tsx
+ M src/components/home/HowItWorks.tsx
+ M src/components/home/PartnersStrip.tsx
+ M src/components/home/SupportTeaser.tsx
+ M src/components/home/TrustBar.tsx
+ M src/components/home/TypesOfSupport.tsx
+ M src/components/layout/Footer.tsx
+ M src/components/layout/Navbar.tsx
+ M src/components/services/CoordinationFlow.tsx
+ M src/components/services/EligibilityBar.tsx
+ M src/components/services/ServiceCategoryTabs.tsx
+ M src/components/services/ServicesCTA.tsx
+ M src/components/services/ServicesFAQ.tsx
+ M src/components/services/ServicesHero.tsx
+ M src/components/ui/Carousel.tsx
+ M src/lib/api-client.ts
+ M src/lib/auth.ts
+ M src/lib/mongodb.ts
+ M src/lib/officers.ts
+ M src/lib/seed.ts
+ M src/lib/serializers.ts
+ M src/lib/session.ts
+ M src/lib/tracking-code.ts
+ M src/models/ContactQuery.ts
+ M src/models/Notification.ts
+ M src/models/Referral.ts
+ M src/models/Report.ts
+ M src/models/User.ts
+ M src/types/index.ts
+?? .vscode/
+?? CURRENT_PROJECT_OVERVIEW.txt
+?? doc/
+?? public/images/
+?? src/app/api/referrals/[referralId]/
+?? src/app/api/services/
+?? src/app/api/settings/
+?? src/app/api/users/[userId]/
+?? src/app/dashboard/loading.tsx
+?? src/app/loading.tsx
+?? src/components/performance/
+?? src/lib/cache-warmup.ts
+?? src/lib/dashboard-stats-server.ts
+?? src/lib/performance.ts
+?? src/lib/referrals.ts
+?? src/lib/request-json.ts
+?? src/lib/server-cache.ts
+?? src/lib/service-directory-server.ts
+?? src/lib/services.ts
+?? src/lib/system-settings-server.ts
+?? src/lib/system-settings.ts
+?? src/models/Service.ts
+?? src/models/SystemSettings.ts
+
+==================================================
+2. PACKAGE.JSON
+==================================================
+{
+    "name": "gbv-reporting-system",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "eslint .",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@tailwindcss/postcss": "^4.3.2",
+        "bcryptjs": "^3.0.3",
+        "clsx": "^2.1.1",
+        "framer-motion": "^12.42.2",
+        "iron-session": "^8.0.4",
+        "lucide-react": "^1.23.0",
+        "mongodb": "^7.5.0",
+        "mongoose": "^9.7.4",
+        "next": "^16.2.10",
+        "react": "^19.2.7",
+        "react-dom": "^19.2.7",
+        "tailwind-merge": "^3.6.0",
+        "tailwindcss": "^4.3.2",
+        "zod": "^4.4.3"
+    },
+    "devDependencies": {
+        "@types/node": "26.1.1",
+        "@types/react": "19.2.17",
+        "eslint": "^9.39.5",
+        "eslint-config-next": "^16.2.10",
+        "typescript": "6.0.3"
+    }
+}
+
+==================================================
+3. PROJECT FILE STRUCTURE
+==================================================

@@ -78,7 +78,7 @@ export function Footer() {
             <p className="eyebrow mb-5">Emergency</p>
             <ul className="space-y-3 text-[14px] text-mist/60">
               <li>
-                National GBV Hotline:{" "}
+                Police emergency:{" "}
                 <a
                   href="tel:117"
                   className="font-semibold text-mist hover:text-dawn-gold"
@@ -86,14 +86,22 @@ export function Footer() {
                   117
                 </a>
               </li>
-              <li>Rainbo Centre Freetown</li>
               <li>
-                Sierra Leone Police:{" "}
+                Ambulance emergency:{" "}
                 <a
-                  href="tel:019"
+                  href="tel:116"
                   className="font-semibold text-mist hover:text-dawn-gold"
                 >
-                  019
+                  116
+                </a>
+              </li>
+              <li>
+                Fire emergency:{" "}
+                <a
+                  href="tel:118"
+                  className="font-semibold text-mist hover:text-dawn-gold"
+                >
+                  118
                 </a>
               </li>
             </ul>

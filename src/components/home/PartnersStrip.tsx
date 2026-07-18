@@ -14,7 +14,9 @@ export function PartnersStrip() {
   return (
     <section className="border-y border-ink/8 bg-mist py-14">
       <div className="container-page">
-        <p className="eyebrow mb-8 text-center text-dusk sm:text-left">Built alongside</p>
+        <p className="section-pill mx-auto mb-8 sm:mx-0">
+          Built alongside
+        </p>
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}

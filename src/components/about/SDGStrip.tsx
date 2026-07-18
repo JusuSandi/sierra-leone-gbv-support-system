@@ -28,7 +28,7 @@ export function SDGStrip() {
   return (
     <section className="bg-mist py-24">
       <div className="container-page">
-        <div className="mb-12 max-w-[560px]">
+        <div className="mb-12 max-w-140">
           <p className="eyebrow mb-4 text-dusk">Aligned with</p>
           <h2 className="text-balance font-display text-[30px] font-semibold leading-tight text-midnight sm:text-[36px]">
             Part of a larger commitment.

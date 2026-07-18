@@ -7,6 +7,15 @@ import { AlertCircle, ArrowLeft, Eye, EyeOff, Loader2, LockKeyhole, ShieldCheck 
 import { apiRequest } from "@/lib/api-client";
 import type { SessionUser } from "@/types";
 
+function safeDashboardRedirect(value: string | null) {
+  if (!value) return "/dashboard";
+  if (value.startsWith("//") || value.startsWith("/\\")) return "/dashboard";
+  if (value !== "/dashboard" && !value.startsWith("/dashboard/") && !value.startsWith("/dashboard?")) {
+    return "/dashboard";
+  }
+  return value;
+}
+
 function LoginInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -16,7 +25,7 @@ function LoginInner() {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const next = searchParams.get("next") || "/dashboard";
+  const next = safeDashboardRedirect(searchParams.get("next"));
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -28,7 +37,7 @@ function LoginInner() {
         method: "POST",
         body: { email, password },
       });
-      router.push(next.startsWith("/") ? next : "/dashboard");
+      router.push(next);
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to sign in.");
@@ -39,14 +48,13 @@ function LoginInner() {
 
   return (
     <main className="min-h-screen bg-midnight-deep px-4 py-10 text-mist">
-      <button
-        type="button"
-        onClick={() => router.back()}
+      <Link
+        href="/"
         className="mx-auto mb-5 flex w-full max-w-[1060px] items-center gap-2 text-[13px] font-semibold text-mist/70 transition-colors hover:text-dawn-gold"
       >
         <ArrowLeft size={16} />
         Back
-      </button>
+      </Link>
       <div className="mx-auto flex min-h-[calc(100vh-80px)] max-w-[1060px] items-center justify-center">
         <div className="grid w-full overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.04] shadow-[0_24px_70px_-32px_rgba(0,0,0,0.6)] lg:grid-cols-[0.9fr_1.1fr]">
           <section className="flex flex-col justify-between bg-horizon-soft p-8 sm:p-10">

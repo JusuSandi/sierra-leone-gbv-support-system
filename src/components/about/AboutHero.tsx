@@ -6,7 +6,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 export function AboutHero() {
   return (
-    <section className="relative overflow-hidden bg-horizon pt-[76px]">
+    <section className="relative overflow-hidden bg-horizon pt-19">
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] overflow-hidden">
         <svg
           viewBox="0 0 1440 300"
@@ -34,7 +34,7 @@ export function AboutHero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease, delay: 0.08 }}
-          className="text-balance max-w-[760px] font-display text-[38px] font-semibold leading-[1.12] text-mist sm:text-[50px]"
+          className="text-balance max-w-190 font-display text-[38px] font-semibold leading-[1.12] text-mist sm:text-[50px]"
         >
           Built because{" "}
           <span className="italic font-medium text-dawn-gold">
@@ -45,7 +45,7 @@ export function AboutHero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease, delay: 0.16 }}
-          className="mt-6 max-w-[600px] text-[16.5px] leading-relaxed text-mist/70"
+          className="mt-6 max-w-150 text-[16.5px] leading-relaxed text-mist/70"
         >
           In Sierra Leone, 47% of women report experiencing physical or sexual
           violence yet only 19% ever file a formal report. Fear, stigma, and

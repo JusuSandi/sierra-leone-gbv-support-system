@@ -31,6 +31,9 @@ const NotificationSchema = new Schema(
   { timestamps: true },
 );
 
+NotificationSchema.index({ user: 1, createdAt: -1 });
+NotificationSchema.index({ user: 1, readAt: 1 });
+
 export type INotification = InferSchemaType<typeof NotificationSchema> & {
   _id: mongoose.Types.ObjectId;
   createdAt: Date;

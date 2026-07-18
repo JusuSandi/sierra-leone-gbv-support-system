@@ -29,14 +29,14 @@ export function ContactFAQ() {
   return (
     <section className="bg-midnight-deep py-24">
       <div className="container-page">
-        <div className="mb-12 max-w-[560px]">
+        <div className="mb-12 max-w-140">
           <p className="eyebrow mb-4">Before you write in</p>
           <h2 className="text-balance font-display text-[32px] font-semibold leading-tight text-mist sm:text-[38px]">
             A few quick answers.
           </h2>
         </div>
 
-        <div className="mx-auto max-w-[760px] divide-y divide-white/8 border-y border-white/8">
+        <div className="mx-auto max-w-190 divide-y divide-white/8 border-y border-white/8">
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
@@ -65,7 +65,7 @@ export function ContactFAQ() {
                       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-[600px] pb-6 text-[14px] leading-relaxed text-mist/60">
+                      <p className="max-w-150 pb-6 text-[14px] leading-relaxed text-mist/60">
                         {f.a}
                       </p>
                     </motion.div>

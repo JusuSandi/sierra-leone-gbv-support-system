@@ -30,7 +30,7 @@ export function StepAboutSurvivor({
       <h2 className="font-display text-[26px] font-semibold leading-tight text-midnight sm:text-[30px]">
         A little about who this concerns.
       </h2>
-      <p className="mt-3 max-w-[560px] text-[14px] leading-relaxed text-ink/55">
+      <p className="mt-3 max-w-140 text-[14px] leading-relaxed text-ink/55">
         This helps a case officer offer the right kind of support. Every field
         is optional.
       </p>

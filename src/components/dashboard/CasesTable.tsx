@@ -30,7 +30,7 @@ export function CasesTable({ cases }: { cases: StoredCase[] }) {
     return (
       <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-ink/15 py-14 text-center">
         <p className="text-[14px] font-medium text-ink/50">No cases yet.</p>
-        <p className="mt-1 max-w-[280px] text-[12.5px] text-ink/35">
+        <p className="mt-1 max-w-70 text-[12.5px] text-ink/35">
           Submitted reports will appear here as soon as someone files one.
         </p>
       </div>

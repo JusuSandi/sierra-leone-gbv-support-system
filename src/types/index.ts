@@ -7,6 +7,25 @@ export type CaseStage = "received" | "in-review" | "in-progress" | "resolved";
 
 export type QueryStatus = "new" | "in-progress" | "resolved";
 
+export type ReferralStatus = "planned" | "sent" | "completed" | "cancelled";
+
+export type ServiceCategory = "medical" | "legal" | "psychosocial" | "shelter";
+
+export interface SupportService {
+  id: string;
+  name: string;
+  category: ServiceCategory;
+  region: string;
+  latitude: number;
+  longitude: number;
+  description: string;
+  hours: string;
+  contact: string;
+  walkInAllowed: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export interface SessionUser {
   id: string;
   name: string;
@@ -52,6 +71,19 @@ export interface CaseTrackingResult {
   code: string;
   stage: CaseStage;
   updatedAt: string;
+  referrals: CaseReferral[];
+}
+
+export interface CaseReferral {
+  id: string;
+  reportId: string;
+  serviceName: string;
+  category: string;
+  status: ReferralStatus;
+  notes: string;
+  createdByName: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface StoredQuery {
@@ -78,5 +110,22 @@ export interface DashboardStats {
   incidentTypeBreakdown: { type: string; count: number }[];
   trend: { label: string; count: number }[];
   recentCases: StoredCase[];
+  recentQueries: StoredQuery[];
   unassignedCount: number;
+}
+
+export interface SystemSettings {
+  id: string;
+  organizationName: string;
+  defaultRegion: string;
+  emergencyContactEmail: string;
+  emergencyHotline: string;
+  caseSlaHours: number;
+  retentionYears: number;
+  allowCaseManagerAssignments: boolean;
+  requireResolutionNotes: boolean;
+  notifyAdminsOnUrgentCases: boolean;
+  showServiceDirectory: boolean;
+  maintenanceMode: boolean;
+  updatedAt: string;
 }

@@ -95,11 +95,19 @@
     background-color: var(--color-mist);
     color: var(--color-ink);
     font-family: var(--font-body);
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgb(20 21 43 / 0.48);
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--color-dawn-gold) 40%, transparent);
+    background-color: rgb(245 167 88 / 0.4);
     color: var(--color-ink);
   }
 
@@ -159,10 +167,76 @@
 
   .eyebrow {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     text-transform: uppercase;
-    letter-spacing: 0.28em;
+    letter-spacing: 0.18em;
     color: var(--color-dawn-gold);
+  }
+
+  .section-pill {
+    display: inline-flex;
+    width: fit-content;
+    border-radius: 9999px;
+    background-color: var(--color-dawn-gold);
+    padding: 0.5rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-midnight-deep);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+    outline: 1px solid rgb(18 22 58 / 0.1);
+  }
+
+  .text-ink\/30,
+  .text-ink\/35,
+  .text-ink\/40 {
+    color: rgb(20 21 43 / 0.62);
+  }
+
+  .text-ink\/45,
+  .text-ink\/50,
+  .text-ink\/55 {
+    color: rgb(20 21 43 / 0.7);
+  }
+
+  .text-ink\/60,
+  .text-ink\/65,
+  .text-ink\/70 {
+    color: rgb(20 21 43 / 0.78);
+  }
+
+  .text-mist\/25,
+  .text-mist\/35,
+  .text-mist\/40,
+  .text-mist\/45 {
+    color: rgb(248 245 239 / 0.72);
+  }
+
+  .text-mist\/50,
+  .text-mist\/55,
+  .text-mist\/60,
+  .text-mist\/65 {
+    color: rgb(248 245 239 / 0.82);
+  }
+
+  .text-mist\/70,
+  .text-mist\/75 {
+    color: rgb(248 245 239 / 0.88);
+  }
+
+  .text-white\/20,
+  .text-white\/25,
+  .text-white\/35,
+  .text-white\/40 {
+    color: rgb(255 255 255 / 0.72);
+  }
+
+  .placeholder\:text-ink\/25::placeholder,
+  .placeholder\:text-ink\/30::placeholder,
+  .placeholder\:text-ink\/35::placeholder {
+    color: rgb(20 21 43 / 0.48);
   }
 
   .horizon-rule {
@@ -171,9 +245,6 @@
     background-image: var(--background-image-dawn-line);
   }
 
-  .text-balance {
-    text-wrap: balance;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -186,3 +257,4 @@
     scroll-behavior: auto !important;
   }
 }
+                                                                                                                                                                                            

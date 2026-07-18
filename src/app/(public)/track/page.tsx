@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { AlertCircle, Loader2, Search, ShieldCheck } from "lucide-react";
 import { trackCase } from "@/lib/case-store";
-import type { CaseStage } from "@/types";
+import type { CaseReferral, CaseStage } from "@/types";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -16,7 +16,7 @@ type LookupState =
   | { status: "invalid" }
   | { status: "not-found" }
   | { status: "error"; message: string }
-  | { status: "found"; stage: CaseStage; updatedAt: string };
+  | { status: "found"; stage: CaseStage; updatedAt: string; referrals: CaseReferral[] };
 
 function formatAsTyped(raw: string) {
   const cleaned = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -43,6 +43,13 @@ const stageCopy: Record<CaseStage, { title: string; description: string }> = {
   },
 };
 
+const referralStatusLabels = {
+  planned: "Planned",
+  sent: "Referral sent",
+  completed: "Completed",
+  cancelled: "Cancelled",
+};
+
 export default function TrackPage() {
   const [input, setInput] = useState("");
   const [state, setState] = useState<LookupState>({ status: "idle" });
@@ -61,7 +68,12 @@ export default function TrackPage() {
     try {
       const found = await trackCase(code);
       if (found) {
-        setState({ status: "found", stage: found.stage, updatedAt: found.updatedAt });
+        setState({
+          status: "found",
+          stage: found.stage,
+          updatedAt: found.updatedAt,
+          referrals: found.referrals ?? [],
+        });
       } else {
         setState({ status: "not-found" });
       }
@@ -77,7 +89,7 @@ export default function TrackPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[560px] px-4 py-16 sm:py-24">
+    <div className="mx-auto max-w-140 px-4 py-16 sm:py-24">
       <p className="eyebrow text-dusk">Track a report</p>
       <h1 className="mt-3 text-balance font-display text-[30px] font-semibold leading-tight text-midnight sm:text-[36px]">
         Check your case status.
@@ -128,31 +140,55 @@ export default function TrackPage() {
       </form>
 
       {state.status === "found" && (
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease }}
-          className="mt-6 rounded-[22px] bg-horizon-soft p-7"
-        >
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-safe-teal/15">
-              <ShieldCheck size={20} className="text-safe-teal-deep" strokeWidth={1.8} />
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
+          <div className="mt-6 rounded-[22px] bg-horizon-soft p-7">
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-safe-teal/15">
+                <ShieldCheck size={20} className="text-safe-teal-deep" strokeWidth={1.8} />
+              </div>
+              <div>
+                <p className="eyebrow text-dawn-soft">{stageCopy[state.stage].title}</p>
+                <p className="font-mono text-[13px] tracking-[0.06em] text-mist/70">{input}</p>
+              </div>
             </div>
-            <div>
-              <p className="eyebrow text-dawn-soft">{stageCopy[state.stage].title}</p>
-              <p className="font-mono text-[13px] tracking-[0.06em] text-mist/70">{input}</p>
+            <p className="mt-5 text-[14px] leading-relaxed text-mist/85">
+              {stageCopy[state.stage].description}
+            </p>
+            <p className="mt-4 text-[12px] text-mist/55">
+              Last updated{" "}
+              {new Date(state.updatedAt).toLocaleString(undefined, {
+                dateStyle: "medium",
+                timeStyle: "short",
+              })}
+            </p>
+          </div>
+
+          <div className="mt-5 rounded-[22px] border border-ink/10 bg-white p-6">
+            <p className="text-[13px] font-semibold text-midnight">Connected referral services</p>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-ink/50">
+              These are services a case officer has linked to your report. Contact details are shared by the
+              officer when it is safe and appropriate.
+            </p>
+            <div className="mt-4 space-y-3">
+              {state.referrals.length === 0 ? (
+                <p className="rounded-xl bg-mist px-4 py-3 text-[12.5px] text-ink/45">
+                  No referral services have been connected yet.
+                </p>
+              ) : (
+                state.referrals.map((referral) => (
+                  <div key={referral.id} className="rounded-xl border border-ink/8 px-4 py-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-[13px] font-semibold text-midnight">{referral.serviceName}</p>
+                      <span className="rounded-full bg-safe-teal/10 px-2.5 py-1 text-[11px] font-semibold text-safe-teal-deep">
+                        {referralStatusLabels[referral.status]}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[12px] capitalize text-ink/40">{referral.category}</p>
+                  </div>
+                ))
+              )}
             </div>
           </div>
-          <p className="mt-5 text-[14px] leading-relaxed text-mist/85">
-            {stageCopy[state.stage].description}
-          </p>
-          <p className="mt-4 text-[12px] text-mist/55">
-            Last updated{" "}
-            {new Date(state.updatedAt).toLocaleString(undefined, {
-              dateStyle: "medium",
-              timeStyle: "short",
-            })}
-          </p>
         </motion.div>
       )}
     </div>

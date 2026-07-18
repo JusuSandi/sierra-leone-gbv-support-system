@@ -5,6 +5,7 @@ export const SESSION_COOKIE_NAME = "gbv_officer_session";
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
+const signingKeyCache = new Map<string, Promise<CryptoKey>>();
 
 export interface SessionPayload extends SessionUser {
   sub: string;
@@ -40,13 +41,18 @@ function timingSafeEqual(a: string, b: string) {
 }
 
 async function getSigningKey(secret: string) {
-  return crypto.subtle.importKey(
+  const cached = signingKeyCache.get(secret);
+  if (cached) return cached;
+
+  const key = crypto.subtle.importKey(
     "raw",
     encoder.encode(secret),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign"],
   );
+  signingKeyCache.set(secret, key);
+  return key;
 }
 
 export function parseExpiresIn(value = process.env.JWT_EXPIRES_IN ?? "7d") {

@@ -3,7 +3,7 @@ import { ReportWizard } from "@/components/forms/ReportWizard";
 export default function ReportPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-horizon pt-[76px]">
+      <section className="relative overflow-hidden bg-horizon pt-19">
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] overflow-hidden">
           <svg
             viewBox="0 0 1440 260"
@@ -25,7 +25,7 @@ export default function ReportPage() {
               what happened.
             </span>
           </h1>
-          <p className="mt-5 max-w-[520px] text-[15px] leading-relaxed text-mist/70">
+          <p className="mt-5 max-w-130 text-[15px] leading-relaxed text-mist/70">
             No name, no phone number, no office visit. Answer at your own pace,
             and receive a private tracking code at the end that belongs only to
             you.

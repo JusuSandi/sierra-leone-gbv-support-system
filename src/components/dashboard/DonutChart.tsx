@@ -13,21 +13,32 @@ interface DonutChartProps {
   total: number;
 }
 
+type Segment = DonutChartProps["data"][number] & {
+  dashArray: string;
+  dashOffset: number;
+};
+
 export function DonutChart({ data, total }: DonutChartProps) {
   const size = 168;
   const stroke = 22;
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
 
-  let offset = 0;
-  const segments = data
+  const { segments } = data
     .filter((d) => d.count > 0)
-    .map((d) => {
+    .reduce<{ offset: number; segments: Segment[] }>(
+      (state, d) => {
       const length = (d.count / Math.max(total, 1)) * circumference;
-      const seg = { ...d, dashArray: `${length} ${circumference - length}`, dashOffset: -offset };
-      offset += length;
-      return seg;
-    });
+        return {
+          offset: state.offset + length,
+          segments: [
+            ...state.segments,
+            { ...d, dashArray: `${length} ${circumference - length}`, dashOffset: -state.offset },
+          ],
+        };
+      },
+      { offset: 0, segments: [] },
+    );
 
   return (
     <div className="flex items-center gap-6">

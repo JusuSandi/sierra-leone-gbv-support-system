@@ -12,11 +12,13 @@ const ReferralSchema = new Schema(
       type: String,
       required: true,
       trim: true,
+      maxlength: 120,
     },
     category: {
       type: String,
       required: true,
       trim: true,
+      enum: ["medical", "legal", "psychosocial", "shelter"],
     },
     status: {
       type: String,
@@ -28,6 +30,7 @@ const ReferralSchema = new Schema(
       type: String,
       default: "",
       trim: true,
+      maxlength: 1000,
     },
     createdBy: {
       type: Schema.Types.ObjectId,
@@ -37,6 +40,10 @@ const ReferralSchema = new Schema(
   },
   { timestamps: true },
 );
+
+ReferralSchema.index({ report: 1, createdAt: -1 });
+ReferralSchema.index({ createdAt: -1 });
+ReferralSchema.index({ status: 1, createdAt: -1 });
 
 export type IReferral = InferSchemaType<typeof ReferralSchema> & {
   _id: mongoose.Types.ObjectId;

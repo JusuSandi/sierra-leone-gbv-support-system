@@ -22,7 +22,7 @@ export function ServicesCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.08 }}
-          className="text-balance max-w-[620px] font-display text-[32px] font-semibold leading-tight text-mist sm:text-[42px]"
+          className="text-balance max-w-155 font-display text-[32px] font-semibold leading-tight text-mist sm:text-[42px]"
         >
           Support starts with one report.
         </motion.h2>

@@ -46,7 +46,7 @@ export function SystemsCarousel() {
   return (
     <section className="bg-midnight-deep py-24">
       <div className="container-page">
-        <div className="mb-12 max-w-[600px]">
+        <div className="mb-12 max-w-150">
           <p className="eyebrow mb-4">What we reviewed</p>
           <h2 className="text-balance font-display text-[30px] font-semibold leading-tight text-mist sm:text-[36px]">
             Three existing systems, one confirmed gap.

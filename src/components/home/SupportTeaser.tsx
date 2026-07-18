@@ -8,23 +8,23 @@ const items = [
   {
     icon: PhoneCall,
     title: "In immediate danger?",
-    body: "Call the national GBV hotline for urgent help, any time of day.",
+    body: "Call the emergency line for urgent help, any time of day.",
     action: "117",
     href: "tel:117",
   },
   {
     icon: MapPinned,
     title: "Find nearby support",
-    body: "Locate the closest medical, police, and shelter services to you.",
+    body: "Locate medical, police, legal, counseling, and shelter services near you.",
     action: "View resource map",
     href: "/assistance",
   },
   {
     icon: Users,
-    title: "Speak with a case officer",
-    body: "Once your report is reviewed, you can securely message an assigned officer.",
-    action: "How it works",
-    href: "/services",
+    title: "Stay informed privately",
+    body: "Use your tracking code to see status updates and linked referrals.",
+    action: "Track a case",
+    href: "/track",
   },
 ];
 
@@ -32,11 +32,19 @@ export function SupportTeaser() {
   return (
     <section className="relative overflow-hidden bg-safe-teal-deep py-24">
       <div className="container-page relative">
-        <div className="mb-12 max-w-[560px]">
-          <p className="eyebrow mb-4 text-dawn-soft">Beyond reporting</p>
-          <h2 className="text-balance font-display text-[32px] font-semibold leading-tight text-mist sm:text-[38px]">
-            You do not have to figure this out alone.
-          </h2>
+        <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-150">
+            <p className="section-pill mb-4">
+              Beyond reporting
+            </p>
+            <h2 className="text-balance font-display text-[32px] font-semibold leading-tight text-mist sm:text-[38px]">
+              You do not have to figure this out alone.
+            </h2>
+          </div>
+          <p className="max-w-95 text-[14px] leading-relaxed text-mist/65">
+            The system keeps support visible before, during, and after a report,
+            because help should not depend on knowing where to ask.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">

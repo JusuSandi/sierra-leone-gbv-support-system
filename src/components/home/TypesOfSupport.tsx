@@ -7,7 +7,7 @@ const types = [
   {
     icon: Stethoscope,
     title: "Medical care",
-    body: "Confidential examinations, treatment, and referrals to trusted clinics and hospitals near you.",
+    body: "Confidential examinations, treatment, and referrals to listed clinics and hospitals near you.",
   },
   {
     icon: Scale,
@@ -30,16 +30,18 @@ export function TypesOfSupport() {
   return (
     <section className="bg-mist py-24">
       <div className="container-page">
-        <div className="mb-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div className="max-w-[520px]">
-            <p className="eyebrow mb-4 text-dusk">What you can be connected to</p>
+        <div className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-130">
+            <p className="section-pill mb-4">
+              What you can be connected to
+            </p>
             <h2 className="text-balance font-display text-[32px] font-semibold leading-tight text-midnight sm:text-[38px]">
-              One report, four kinds of support.
+              One report can open the right support door.
             </h2>
           </div>
-          <p className="max-w-[320px] text-[13.5px] leading-relaxed text-ink/55">
+          <p className="max-w-95 text-[13.5px] leading-relaxed text-ink/58">
             You choose what you need. A case officer only connects you to the services relevant to
-            your situation. Nothing is automatic.
+            your situation, and your tracking page shows the referrals linked to your case.
           </p>
         </div>
 

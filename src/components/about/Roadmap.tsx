@@ -49,7 +49,7 @@ export function Roadmap() {
   return (
     <section className="bg-midnight-deep py-24">
       <div className="container-page">
-        <div className="mb-12 max-w-[560px]">
+        <div className="mb-12 max-w-140">
           <p className="eyebrow mb-4">Where things stand</p>
           <h2 className="text-balance font-display text-[30px] font-semibold leading-tight text-mist sm:text-[36px]">
             From research to national rollout.

@@ -1,12 +1,89 @@
 import type { HydratedDocument } from "mongoose";
-import type { Officer, SessionUser, StoredCase, StoredQuery } from "@/types";
+import type { CaseReferral, Officer, SessionUser, StoredCase, StoredQuery, SupportService, SystemSettings } from "@/types";
+import type { ReportFormData } from "@/components/forms/report/types";
 import type { IUser } from "@/models/User";
+import type { ISystemSettings } from "@/models/SystemSettings";
+import type { IService } from "@/models/Service";
+
+type IdLike = { toString(): string };
+type UserLike = HydratedDocument<IUser> | IUser;
+type NoteLike = {
+  _id?: IdLike;
+  author?: IdLike | null;
+  authorName?: string;
+  body?: string;
+  createdAt?: Date | string;
+};
+type ReportLike = {
+  trackingCode?: string;
+  stage?: StoredCase["stage"];
+  submittedAt?: Date | string;
+  updatedAt?: Date | string;
+  assignedOfficer?: UserLike | IdLike | null;
+  notes?: NoteLike[];
+  report?: Partial<ReportFormData>;
+};
+type QueryLike = {
+  _id?: IdLike;
+  name?: string;
+  email?: string;
+  organization?: string;
+  category?: string;
+  message?: string;
+  status?: StoredQuery["status"];
+  submittedAt?: Date | string;
+  updatedAt?: Date | string;
+};
+type ReferralLike = {
+  _id?: IdLike;
+  report?: { trackingCode?: string } | IdLike | null;
+  serviceName?: string;
+  category?: string;
+  status?: CaseReferral["status"];
+  notes?: string;
+  createdBy?: { name?: string } | IdLike | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+type ServiceLike = Partial<IService> & {
+  _id?: IdLike | null;
+  seedId?: string | null;
+};
 
 function iso(value: Date | string | undefined) {
   return value ? new Date(value).toISOString() : new Date().toISOString();
 }
 
-export function serializeUser(user: HydratedDocument<IUser> | IUser): Officer {
+function toId(value: unknown): string | null {
+  if (!value) return null;
+  if (typeof value !== "object") return null;
+
+  const record = value as {
+    _id?: IdLike | null;
+    toHexString?: () => string;
+    constructor?: { name?: string };
+    toString?: () => string;
+  };
+
+  if ("_id" in record) return record._id ? record._id.toString() : null;
+  if (typeof record.toHexString === "function") return record.toHexString();
+  if (record.constructor?.name === "ObjectId" && typeof record.toString === "function") {
+    return record.toString();
+  }
+  return null;
+}
+
+function isUserLike(value: unknown): value is UserLike {
+  return Boolean(
+    value &&
+      typeof value === "object" &&
+      "name" in value &&
+      "email" in value &&
+      "role" in value,
+  );
+}
+
+export function serializeUser(user: UserLike): Officer {
   const raw = user as IUser & { _id?: { toString(): string } };
   return {
     id: raw._id?.toString() ?? "",
@@ -22,7 +99,7 @@ export function serializeUser(user: HydratedDocument<IUser> | IUser): Officer {
   };
 }
 
-export function serializeSessionUser(user: HydratedDocument<IUser> | IUser): SessionUser {
+export function serializeSessionUser(user: UserLike): SessionUser {
   const officer = serializeUser(user);
   return {
     id: officer.id,
@@ -34,24 +111,23 @@ export function serializeSessionUser(user: HydratedDocument<IUser> | IUser): Ses
   };
 }
 
-export function serializeReport(report: any): StoredCase {
-  const assignedOfficer = report.assignedOfficer ? serializeUser(report.assignedOfficer) : null;
+export function serializeReport(report: ReportLike): StoredCase {
+  const assignedOfficer = isUserLike(report.assignedOfficer)
+    ? serializeUser(report.assignedOfficer)
+    : null;
 
   return {
-    code: report.trackingCode,
-    stage: report.stage,
+    code: report.trackingCode ?? "",
+    stage: report.stage ?? "received",
     submittedAt: iso(report.submittedAt),
     updatedAt: iso(report.updatedAt),
-    assignedOfficerId:
-      report.assignedOfficer?._id?.toString?.() ??
-      report.assignedOfficer?.toString?.() ??
-      null,
+    assignedOfficerId: toId(report.assignedOfficer),
     assignedOfficer,
-    notes: (report.notes ?? []).map((note: any) => ({
-      id: note._id?.toString?.() ?? `${note.createdAt}-${note.authorName}`,
-      authorId: note.author?.toString?.() ?? null,
-      authorName: note.authorName,
-      body: note.body,
+    notes: (report.notes ?? []).map((note) => ({
+      id: toId(note._id) ?? `${note.createdAt}-${note.authorName}`,
+      authorId: toId(note.author),
+      authorName: note.authorName ?? "",
+      body: note.body ?? "",
       createdAt: iso(note.createdAt),
     })),
     report: {
@@ -70,16 +146,75 @@ export function serializeReport(report: any): StoredCase {
   };
 }
 
-export function serializeQuery(query: any): StoredQuery {
+export function serializeQuery(query: QueryLike): StoredQuery {
   return {
-    id: query._id?.toString?.() ?? "",
-    name: query.name,
-    email: query.email,
+    id: toId(query._id) ?? "",
+    name: query.name ?? "",
+    email: query.email ?? "",
     organization: query.organization ?? "",
-    category: query.category,
-    message: query.message,
-    status: query.status,
+    category: query.category ?? "general",
+    message: query.message ?? "",
+    status: query.status ?? "new",
     submittedAt: iso(query.submittedAt),
     updatedAt: iso(query.updatedAt),
+  };
+}
+
+export function serializeReferral(referral: ReferralLike): CaseReferral {
+  const reportId =
+    referral.report && typeof referral.report === "object" && "trackingCode" in referral.report
+      ? referral.report.trackingCode
+      : toId(referral.report);
+  const createdByName =
+    referral.createdBy && typeof referral.createdBy === "object" && "name" in referral.createdBy
+      ? referral.createdBy.name
+      : "";
+
+  return {
+    id: toId(referral._id) ?? "",
+    reportId: reportId ?? "",
+    serviceName: referral.serviceName ?? "",
+    category: referral.category ?? "",
+    status: referral.status ?? "planned",
+    notes: referral.notes ?? "",
+    createdByName: createdByName ?? "",
+    createdAt: iso(referral.createdAt),
+    updatedAt: iso(referral.updatedAt),
+  };
+}
+
+export function serializeService(service: ServiceLike): SupportService {
+  return {
+    id: service._id?.toString() ?? service.seedId ?? "",
+    name: service.name ?? "",
+    category: service.category ?? "medical",
+    region: service.region ?? "",
+    latitude: Number(service.latitude ?? 0),
+    longitude: Number(service.longitude ?? 0),
+    description: service.description ?? "",
+    hours: service.hours ?? "",
+    contact: service.contact ?? "",
+    walkInAllowed: Boolean(service.walkInAllowed),
+    createdAt: service.createdAt ? iso(service.createdAt) : undefined,
+    updatedAt: service.updatedAt ? iso(service.updatedAt) : undefined,
+  };
+}
+
+export function serializeSystemSettings(settings: HydratedDocument<ISystemSettings> | ISystemSettings): SystemSettings {
+  const raw = settings as ISystemSettings & { _id?: { toString(): string } };
+  return {
+    id: raw._id?.toString() ?? "",
+    organizationName: raw.organizationName,
+    defaultRegion: raw.defaultRegion,
+    emergencyContactEmail: raw.emergencyContactEmail,
+    emergencyHotline: raw.emergencyHotline,
+    caseSlaHours: raw.caseSlaHours,
+    retentionYears: raw.retentionYears,
+    allowCaseManagerAssignments: raw.allowCaseManagerAssignments,
+    requireResolutionNotes: raw.requireResolutionNotes,
+    notifyAdminsOnUrgentCases: raw.notifyAdminsOnUrgentCases,
+    showServiceDirectory: raw.showServiceDirectory,
+    maintenanceMode: raw.maintenanceMode,
+    updatedAt: iso(raw.updatedAt),
   };
 }

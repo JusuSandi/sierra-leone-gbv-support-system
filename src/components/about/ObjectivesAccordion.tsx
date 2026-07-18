@@ -23,7 +23,7 @@ const objectives = [
   {
     icon: Siren,
     title: "Emergency SOS & Resource Locator",
-    body: "One-tap access to urgent help and a map of the nearest verified medical, legal, and shelter services for urgent moments.",
+    body: "One-tap access to urgent help and a distance-aware directory of medical, legal, counseling, and shelter services for urgent moments.",
   },
 ];
 
@@ -33,14 +33,14 @@ export function ObjectivesAccordion() {
   return (
     <section className="bg-mist py-24">
       <div className="container-page">
-        <div className="mb-12 max-w-[560px]">
+        <div className="mb-12 max-w-140">
           <p className="eyebrow mb-4 text-dusk">What we set out to build</p>
           <h2 className="text-balance font-display text-[30px] font-semibold leading-tight text-midnight sm:text-[36px]">
             Four modules, one coordinated system.
           </h2>
         </div>
 
-        <div className="mx-auto max-w-[800px] space-y-3">
+        <div className="mx-auto max-w-200 space-y-3">
           {objectives.map((o, i) => {
             const isOpen = open === i;
             return (
@@ -87,7 +87,7 @@ export function ObjectivesAccordion() {
                       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="px-6 pb-6 pl-[76px] max-w-[560px] text-[14px] leading-relaxed text-ink/60">
+                      <p className="px-6 pb-6 pl-19 max-w-140 text-[14px] leading-relaxed text-ink/60">
                         {o.body}
                       </p>
                     </motion.div>

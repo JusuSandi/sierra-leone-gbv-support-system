@@ -48,7 +48,7 @@ export function StepSuccess({ code }: { code: string }) {
         initial={{ opacity: 0, y: 20, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.7, ease, delay: 0.2 }}
-        className="mt-9 w-full max-w-[380px] rounded-[22px] bg-horizon-soft p-7"
+        className="mt-9 w-full max-w-95 rounded-[22px] bg-horizon-soft p-7"
       >
         <p className="eyebrow text-dawn-soft">Your private tracking code</p>
         <p className="mt-3 font-mono text-[30px] font-medium tracking-[0.06em] text-mist">

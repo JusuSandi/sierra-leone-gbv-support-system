@@ -1,26 +1,26 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { PhoneCall, MessageCircle, Clock } from "lucide-react";
+import { Ambulance, Flame, ShieldAlert } from "lucide-react";
 
 const hotlines = [
   {
-    icon: PhoneCall,
-    label: "National GBV hotline",
-    value: "117",
-    detail: "Free, nationwide, available around the clock.",
-  },
-  {
-    icon: MessageCircle,
-    label: "Text and chat support",
-    value: "116",
-    detail: "For when a phone call does not feel safe.",
-  },
-  {
-    icon: Clock,
+    icon: ShieldAlert,
     label: "Police emergency line",
-    value: "999",
-    detail: "For situations needing an immediate police response.",
+    value: "117",
+    detail: "For immediate police emergency response.",
+  },
+  {
+    icon: Ambulance,
+    label: "Ambulance emergency line",
+    value: "116",
+    detail: "For urgent medical emergency response.",
+  },
+  {
+    icon: Flame,
+    label: "Fire emergency line",
+    value: "118",
+    detail: "For fire or rescue emergencies.",
   },
 ];
 

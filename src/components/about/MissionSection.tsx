@@ -35,7 +35,7 @@ export function MissionSection() {
             <h2 className="text-balance font-display text-[30px] font-semibold leading-tight text-midnight sm:text-[36px]">
               Four shortcomings, one coordinated response.
             </h2>
-            <p className="mt-5 max-w-[380px] text-[14.5px] leading-relaxed text-ink/60">
+            <p className="mt-5 max-w-95 text-[14.5px] leading-relaxed text-ink/60">
               These gaps were identified directly from GBV survivors, social
               workers, and district gender officers across Western Area Urban,
               Freetown not assumed from a distance.
@@ -59,7 +59,7 @@ export function MissionSection() {
                   <h3 className="font-display text-[17.5px] font-semibold text-midnight">
                     {s.title}
                   </h3>
-                  <p className="mt-2 max-w-[520px] text-[14px] leading-relaxed text-ink/60">
+                  <p className="mt-2 max-w-130 text-[14px] leading-relaxed text-ink/60">
                     {s.body}
                   </p>
                 </div>

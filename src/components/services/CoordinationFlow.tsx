@@ -21,7 +21,7 @@ export function CoordinationFlow() {
   return (
     <section className="bg-midnight-deep py-24">
       <div className="container-page">
-        <div className="mb-16 max-w-[600px]">
+        <div className="mb-16 max-w-150">
           <p className="eyebrow mb-4">How coordination works</p>
           <h2 className="text-balance font-display text-[32px] font-semibold leading-tight text-mist sm:text-[38px]">
             You tell your story once, it reaches everyone who needs it.

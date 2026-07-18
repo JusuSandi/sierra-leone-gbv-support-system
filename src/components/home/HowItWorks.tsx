@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { PenLine, KeyRound, HeartHandshake } from "lucide-react";
+import { HeartHandshake, KeyRound, PenLine, UserCheck } from "lucide-react";
 
 const steps = [
   {
@@ -18,9 +18,15 @@ const steps = [
   },
   {
     n: "03",
+    icon: UserCheck,
+    title: "A case officer reviews it",
+    body: "Authorized officials see the case, update the stage, add internal notes, and assign follow-up without exposing your identity.",
+  },
+  {
+    n: "04",
     icon: HeartHandshake,
     title: "Follow your case, get connected",
-    body: "Use your code anytime to see your case status and reach referral services, medical, legal, or counseling without repeating your story from scratch.",
+    body: "Use your code anytime to see your case status and any medical, legal, counseling, or shelter referrals linked by a case officer.",
   },
 ];
 
@@ -28,14 +34,20 @@ export function HowItWorks() {
   return (
     <section className="bg-midnight-deep py-24">
       <div className="container-page">
-        <div className="mb-14 max-w-[560px]">
-          <p className="eyebrow mb-4">How reporting works</p>
+        <div className="mb-14 max-w-[660px]">
+          <p className="section-pill mb-4">
+            How reporting works
+          </p>
           <h2 className="text-balance font-display text-[32px] font-semibold leading-tight text-mist sm:text-[38px]">
-            Three private steps. No office visit, no retelling your story.
+            A clear journey from private report to practical support.
           </h2>
+          <p className="mt-4 max-w-130 text-[14.5px] leading-relaxed text-mist/60">
+            Every step is designed to reduce fear, avoid repeated storytelling,
+            and keep the survivor in control of what happens next.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           {steps.map((s, i) => (
             <motion.div
               key={s.n}
@@ -43,7 +55,7 @@ export function HowItWorks() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: i * 0.12 }}
-              className="relative rounded-2xl border border-white/8 bg-white/[0.03] p-7"
+              className="relative rounded-2xl border border-white/8 bg-white/[0.04] p-7 shadow-[0_18px_60px_rgba(0,0,0,0.16)]"
             >
               <span className="font-mono text-[13px] tracking-widest text-dawn-gold/70">
                 {s.n}

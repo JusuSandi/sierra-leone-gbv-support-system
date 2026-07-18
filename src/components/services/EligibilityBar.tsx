@@ -12,12 +12,12 @@ const points = [
   {
     icon: ShieldCheck,
     title: "No ID required",
-    body: "Every service listed here can be reached without a name, ID card, or account.",
+    body: "You can report and track a case without a name, ID card, or account.",
   },
   {
     icon: Globe2,
-    title: "Nationwide network",
-    body: "Referral partners span Freetown and districts across Sierra Leone, growing with each phase.",
+    title: "Growing service directory",
+    body: "Listed services span Freetown and districts across Sierra Leone, growing with each phase.",
   },
 ];
 
@@ -42,7 +42,7 @@ export function EligibilityBar() {
             <p className="font-display text-[17px] font-semibold text-midnight">
               {p.title}
             </p>
-            <p className="mt-2 max-w-[280px] text-[13.5px] leading-relaxed text-ink/55">
+            <p className="mt-2 max-w-70 text-[13.5px] leading-relaxed text-ink/55">
               {p.body}
             </p>
           </motion.div>

@@ -7,6 +7,7 @@ const UserSchema = new Schema(
       required: true,
       trim: true,
       minlength: 2,
+      maxlength: 80,
     },
     email: {
       type: String,
@@ -14,6 +15,7 @@ const UserSchema = new Schema(
       unique: true,
       lowercase: true,
       trim: true,
+      maxlength: 254,
       index: true,
     },
     passwordHash: {
@@ -37,16 +39,19 @@ const UserSchema = new Schema(
       type: String,
       default: "National",
       trim: true,
+      maxlength: 80,
     },
     initials: {
       type: String,
       required: true,
       trim: true,
+      maxlength: 8,
     },
     color: {
       type: String,
       required: true,
       trim: true,
+      maxlength: 32,
     },
     createdBy: {
       type: Schema.Types.ObjectId,
@@ -60,6 +65,8 @@ const UserSchema = new Schema(
   },
   { timestamps: true },
 );
+
+UserSchema.index({ status: 1, role: 1, name: 1 });
 
 export type IUser = InferSchemaType<typeof UserSchema> & {
   _id: mongoose.Types.ObjectId;

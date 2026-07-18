@@ -29,7 +29,6 @@ function CasesPageInner() {
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
     listCases()
       .then((items) => {
         if (active) setCases(items);
@@ -104,7 +103,7 @@ function CasesPageInner() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search by code, location, or type"
-            className="w-full max-w-[280px] rounded-full border border-ink/10 bg-white px-4 py-2.5 text-[13px] text-midnight placeholder:text-ink/35 focus:border-dawn-gold focus:outline-none"
+            className="w-full max-w-70 rounded-full border border-ink/10 bg-white px-4 py-2.5 text-[13px] text-midnight placeholder:text-ink/35 focus:border-dawn-gold focus:outline-none"
           />
         </div>
 

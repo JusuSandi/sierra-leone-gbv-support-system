@@ -16,7 +16,7 @@ const categories = [
     icon: Stethoscope,
     title: "Medical care",
     tagline: "Confidential examination and treatment",
-    body: "Referrals to trusted clinics and hospitals for examination, treatment, and follow up care, handled discreetly and without judgment.",
+    body: "Referrals to listed clinics and hospitals for examination, treatment, and follow up care, handled discreetly and without judgment.",
     expect: [
       "A referral to a nearby facility experienced with GBV cases",
       "Confidential examination and documentation, if you want it",
@@ -55,7 +55,7 @@ const categories = [
     icon: HomeIcon,
     title: "Safe shelter",
     tagline: "Emergency and short term housing",
-    body: "For survivors who cannot safely return home, referrals to vetted emergency shelter and short term housing support.",
+    body: "For survivors who cannot safely return home, referrals to available emergency shelter and short term housing support.",
     expect: [
       "Same day placement in urgent situations",
       "A private, secure location undisclosed to others",
@@ -72,7 +72,7 @@ export function ServiceCategoryTabs() {
   return (
     <section className="bg-mist py-24">
       <div className="container-page">
-        <div className="mb-14 max-w-[560px]">
+        <div className="mb-14 max-w-140">
           <p className="eyebrow mb-4 text-dusk">Four kinds of support</p>
           <h2 className="text-balance font-display text-[32px] font-semibold leading-tight text-midnight sm:text-[38px]">
             Choose what you need, we handle the coordination.

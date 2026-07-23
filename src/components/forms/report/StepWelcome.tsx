@@ -36,8 +36,8 @@ export function StepWelcome({ onStart }: { onStart: () => void }) {
             strokeWidth={2}
           />
           <span>
-            If you are in immediate danger right now, please call the national
-            GBV hotline on{" "}
+            If you are in immediate danger right now, please call the police
+            emergency line on{" "}
             <a
               href="tel:117"
               className="font-semibold text-alert underline underline-offset-2"
@@ -50,11 +50,13 @@ export function StepWelcome({ onStart }: { onStart: () => void }) {
         </p>
       </div>
 
-      <p className="eyebrow mb-4 text-dusk">Before you begin</p>
+      <p className="mb-4 inline-flex rounded-full bg-dawn-gold px-5 py-2.5 text-[15px] font-extrabold uppercase tracking-wide text-midnight-deep shadow-[0_4px_18px_rgba(245,167,88,0.35)] sm:text-[16px]">
+        Before you begin
+      </p>
       <h1 className="text-balance font-display text-[30px] font-semibold leading-tight text-midnight sm:text-[38px]">
         Tell us what happened, in your own words and time.
       </h1>
-      <p className="mt-5 max-w-[560px] text-[15px] leading-relaxed text-ink/60">
+      <p className="mt-5 max-w-140 text-[15px] leading-relaxed text-ink/60">
         Everything here is optional beyond what is marked required. Share as
         much or as little as feels safe. There is no wrong way to answer, and
         you can stop at any step.

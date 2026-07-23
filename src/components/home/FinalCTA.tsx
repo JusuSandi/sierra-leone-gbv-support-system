@@ -13,7 +13,7 @@ export function FinalCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="eyebrow mb-5"
+          className="mb-6 inline-flex rounded-full bg-dawn-gold px-5 py-2.5 text-[15px] font-extrabold uppercase tracking-wide text-midnight-deep shadow-[0_4px_18px_rgba(245,167,88,0.35)] sm:text-[16px]"
         >
           Whenever you are ready
         </motion.p>
@@ -22,9 +22,9 @@ export function FinalCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.08 }}
-          className="text-balance max-w-[620px] font-display text-[32px] font-semibold leading-tight text-mist sm:text-[42px]"
+          className="text-balance max-w-155 font-display text-[32px] font-semibold leading-tight text-mist sm:text-[42px]"
         >
-          There is no wrong time to reach out.
+          Start with the safest option for you.
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 16 }}
@@ -33,7 +33,8 @@ export function FinalCTA() {
           transition={{ duration: 0.7, delay: 0.16 }}
           className="mt-4 max-w-[460px] text-[15px] leading-relaxed text-mist/65"
         >
-          Today, next week, or months from now. Your report and your pace are entirely your own.
+          Report anonymously, track privately, or open the support directory.
+          Your pace and your safety come first.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 16 }}

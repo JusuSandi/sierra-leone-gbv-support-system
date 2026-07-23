@@ -13,7 +13,7 @@ export function AboutCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="text-balance max-w-[600px] font-display text-[30px] font-semibold leading-tight text-mist sm:text-[38px]"
+          className="text-balance max-w-150 font-display text-[30px] font-semibold leading-tight text-mist sm:text-[38px]"
         >
           Working with survivors, NGOs, and government together.
         </motion.h2>

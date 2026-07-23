@@ -7,15 +7,15 @@ import { Plus } from "lucide-react";
 const faqs = [
   {
     q: "Do I need to file a report before using these services.",
-    a: "No. Hotlines, shelters, and counseling listed here can be reached directly. Filing a report is a separate, optional step, and your case officer can also arrange referrals for you.",
+    a: "No. Emergency lines and some walk-in services can be reached directly. Filing a report is a separate, optional step, and your case officer can also arrange referrals for you.",
   },
   {
-    q: "Is calling the hotline free.",
-    a: "Yes, the national GBV hotline is free to call from any network in Sierra Leone, and it does not appear on an itemized phone bill.",
+    q: "Which number should I call in an emergency.",
+    a: "Use the listed emergency short codes for urgent police, medical, or fire response. If one number does not connect, move to the safest nearby place and try another emergency service.",
   },
   {
     q: "What if the nearest listed service is far from me.",
-    a: "Call the hotline and describe your area, staff can often point you to a closer option that has not yet been added to this directory.",
+    a: "Use the location button to sort nearby options, open directions, or ask your case officer to coordinate a referral to the closest available support.",
   },
   {
     q: "Can someone else call on my behalf.",
@@ -29,14 +29,16 @@ export function AssistanceFAQ() {
   return (
     <section className="bg-mist py-24">
       <div className="container-page">
-        <div className="mb-12 max-w-[560px]">
-          <p className="eyebrow mb-4 text-dusk">Common questions</p>
+        <div className="mb-12 max-w-140">
+          <p className="mb-4 inline-flex rounded-full bg-dawn-gold px-5 py-2.5 text-[15px] font-extrabold uppercase tracking-wide text-midnight-deep shadow-[0_4px_18px_rgba(245,167,88,0.35)] sm:text-[16px]">
+            Common questions
+          </p>
           <h2 className="text-balance font-display text-[32px] font-semibold leading-tight text-midnight sm:text-[38px]">
             About reaching help.
           </h2>
         </div>
 
-        <div className="mx-auto max-w-[760px] divide-y divide-ink/8 border-y border-ink/8">
+        <div className="mx-auto max-w-190 divide-y divide-ink/8 border-y border-ink/8">
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
@@ -65,7 +67,7 @@ export function AssistanceFAQ() {
                       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-[600px] pb-6 text-[14px] leading-relaxed text-ink/55">
+                      <p className="max-w-150 pb-6 text-[14px] leading-relaxed text-ink/55">
                         {f.a}
                       </p>
                     </motion.div>

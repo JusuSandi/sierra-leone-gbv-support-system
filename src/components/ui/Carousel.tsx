@@ -64,14 +64,14 @@ export function Carousel({
     <div>
       <div
         ref={trackRef}
-        className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [-ms-overflow-style:none] scrollbar-none [&::-webkit-scrollbar]:hidden"
       >
         {children.map((child, i) => (
           <div
             key={i}
             className={cn(
               "shrink-0 snap-start",
-              itemClassName ?? "w-[85%] sm:w-[420px]",
+              itemClassName ?? "w-[85%] sm:w-105",
             )}
           >
             {child}

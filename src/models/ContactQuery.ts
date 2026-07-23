@@ -6,18 +6,22 @@ const ContactQuerySchema = new Schema(
       type: String,
       required: true,
       trim: true,
+      minlength: 2,
+      maxlength: 80,
     },
     email: {
       type: String,
       required: true,
       lowercase: true,
       trim: true,
+      maxlength: 254,
       index: true,
     },
     organization: {
       type: String,
       default: "",
       trim: true,
+      maxlength: 120,
     },
     category: {
       type: String,
@@ -29,6 +33,8 @@ const ContactQuerySchema = new Schema(
       type: String,
       required: true,
       trim: true,
+      minlength: 20,
+      maxlength: 2000,
     },
     status: {
       type: String,
@@ -44,6 +50,9 @@ const ContactQuerySchema = new Schema(
     },
   },
 );
+
+ContactQuerySchema.index({ submittedAt: -1 });
+ContactQuerySchema.index({ status: 1, submittedAt: -1 });
 
 export type IContactQuery = InferSchemaType<typeof ContactQuerySchema> & {
   _id: mongoose.Types.ObjectId;

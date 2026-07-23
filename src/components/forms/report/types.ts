@@ -112,7 +112,7 @@ export const urgencyOptions: {
   {
     value: "immediate",
     label: "I am in immediate danger",
-    body: "Please call the hotline below right now, this form is reviewed but it is not monitored in real time.",
+    body: "Please call the emergency line below right now, this form is reviewed but it is not monitored in real time.",
   },
   {
     value: "ongoing",

@@ -60,7 +60,7 @@ export function StepReview({
       <h2 className="font-display text-[26px] font-semibold leading-tight text-midnight sm:text-[30px]">
         Review before you send this.
       </h2>
-      <p className="mt-3 max-w-[560px] text-[14px] leading-relaxed text-ink/55">
+      <p className="mt-3 max-w-140 text-[14px] leading-relaxed text-ink/55">
         Nothing here identifies you. Check it over, and go back to any step to
         change something.
       </p>

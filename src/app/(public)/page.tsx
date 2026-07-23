@@ -12,9 +12,9 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <ActionCards />
       <TrustBar />
       <HowItWorks />
-      <ActionCards />
       <TypesOfSupport />
       <SupportTeaser />
       <FAQ />

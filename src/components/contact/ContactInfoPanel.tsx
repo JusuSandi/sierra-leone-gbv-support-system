@@ -12,7 +12,9 @@ export function ContactInfoPanel() {
       transition={{ duration: 0.55 }}
       className="rounded-[28px] bg-horizon-soft p-8 sm:p-10"
     >
-      <p className="eyebrow text-dawn-soft">Response times</p>
+      <p className="inline-flex rounded-full bg-dawn-gold px-5 py-2.5 text-[15px] font-extrabold uppercase tracking-wide text-midnight-deep shadow-[0_4px_18px_rgba(245,167,88,0.35)] sm:text-[16px]">
+        Response times
+      </p>
       <h3 className="mt-4 font-display text-[22px] font-semibold text-mist">
         What to expect after you write to us.
       </h3>

@@ -13,8 +13,18 @@ export function StepSupport({
   update: (patch: Partial<ReportFormData>) => void;
 }) {
   const toggleSupport = (value: string) => {
+    if (value === "none") {
+      update({ supportNeeded: data.supportNeeded.includes("none") ? [] : ["none"] });
+      return;
+    }
+
     const set = new Set(data.supportNeeded);
-    set.has(value) ? set.delete(value) : set.add(value);
+    set.delete("none");
+    if (set.has(value)) {
+      set.delete(value);
+    } else {
+      set.add(value);
+    }
     update({ supportNeeded: Array.from(set) });
   };
 
@@ -28,7 +38,7 @@ export function StepSupport({
       <h2 className="font-display text-[26px] font-semibold leading-tight text-midnight sm:text-[30px]">
         What kind of support would help.
       </h2>
-      <p className="mt-3 max-w-[560px] text-[14px] leading-relaxed text-ink/55">
+      <p className="mt-3 max-w-140 text-[14px] leading-relaxed text-ink/55">
         Nothing is arranged automatically. A case officer only reaches out about
         the services you select here.
       </p>
@@ -87,7 +97,7 @@ export function StepSupport({
                   strokeWidth={2}
                 />
                 <span>
-                  Please call{" "}
+                  Please call the police emergency line{" "}
                   <a
                     href="tel:117"
                     className="font-semibold text-alert underline underline-offset-2"

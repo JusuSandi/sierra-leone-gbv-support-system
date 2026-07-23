@@ -88,7 +88,7 @@ export function ReportWizard() {
   ][step];
 
   return (
-    <div className="mx-auto max-w-[760px] rounded-[28px] border border-ink/8 bg-white p-8 sm:p-12">
+    <div className="mx-auto max-w-190 rounded-[28px] border border-ink/8 bg-white p-8 sm:p-12">
       {step > 0 && <ProgressSteps current={step - 1} />}
 
       <div className="relative overflow-hidden">

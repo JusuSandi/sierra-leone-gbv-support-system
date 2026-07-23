@@ -13,7 +13,7 @@ export function AssistanceCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="eyebrow mb-5"
+          className="mb-6 inline-flex rounded-full bg-dawn-gold px-5 py-2.5 text-[15px] font-extrabold uppercase tracking-wide text-midnight-deep shadow-[0_4px_18px_rgba(245,167,88,0.35)] sm:text-[16px]"
         >
           Whenever you are ready
         </motion.p>
@@ -22,7 +22,7 @@ export function AssistanceCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.08 }}
-          className="text-balance max-w-[600px] font-display text-[32px] font-semibold leading-tight text-mist sm:text-[42px]"
+          className="text-balance max-w-150 font-display text-[32px] font-semibold leading-tight text-mist sm:text-[42px]"
         >
           Help exists in more than one form.
         </motion.h2>
@@ -33,7 +33,7 @@ export function AssistanceCTA() {
           transition={{ duration: 0.7, delay: 0.16 }}
           className="mt-4 max-w-[460px] text-[15px] leading-relaxed text-mist/65"
         >
-          Call a hotline, visit a service directly, or file an anonymous report to have a
+          Call an emergency line, visit a service directly, or file an anonymous report to have a
           case officer coordinate it for you. Any of these is a reasonable place to start.
         </motion.p>
         <motion.div

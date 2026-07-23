@@ -15,31 +15,37 @@ const ReportPayloadSchema = new Schema(
       type: String,
       default: "",
       trim: true,
+      maxlength: 40,
     },
     location: {
       type: String,
       default: "",
       trim: true,
+      maxlength: 120,
     },
     narrative: {
       type: String,
       default: "",
       trim: true,
+      maxlength: 2500,
     },
     ageRange: {
       type: String,
       default: "",
       trim: true,
+      maxlength: 40,
     },
     genderOfSurvivor: {
       type: String,
       default: "",
       trim: true,
+      maxlength: 40,
     },
     relationshipToConcern: {
       type: String,
       default: "",
       trim: true,
+      maxlength: 60,
     },
     supportNeeded: {
       type: [String],
@@ -70,11 +76,13 @@ const CaseNoteSchema = new Schema(
       type: String,
       required: true,
       trim: true,
+      maxlength: 80,
     },
     body: {
       type: String,
       required: true,
       trim: true,
+      maxlength: 1000,
     },
     createdAt: {
       type: Date,
@@ -92,6 +100,7 @@ const ReportSchema = new Schema(
       unique: true,
       uppercase: true,
       trim: true,
+      maxlength: 16,
       index: true,
     },
     stage: {
@@ -122,6 +131,12 @@ const ReportSchema = new Schema(
     },
   },
 );
+
+ReportSchema.index({ submittedAt: -1 });
+ReportSchema.index({ stage: 1, submittedAt: -1 });
+ReportSchema.index({ stage: 1, updatedAt: -1 });
+ReportSchema.index({ "report.urgency": 1, stage: 1, submittedAt: -1 });
+ReportSchema.index({ assignedOfficer: 1, submittedAt: -1 });
 
 export type IReport = InferSchemaType<typeof ReportSchema> & {
   _id: mongoose.Types.ObjectId;

@@ -29,6 +29,12 @@ const emptyState: FormState = {
   message: "",
 };
 
+const NAME_MAX_LENGTH = 80;
+const EMAIL_MAX_LENGTH = 254;
+const ORGANIZATION_MAX_LENGTH = 120;
+const MESSAGE_MIN_LENGTH = 20;
+const MESSAGE_MAX_LENGTH = 2000;
+
 function validateEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
@@ -48,10 +54,17 @@ export function ContactForm() {
   const validate = () => {
     const next: Partial<Record<keyof FormState, string>> = {};
     if (!form.name.trim()) next.name = "Please tell us your name.";
+    else if (form.name.trim().length > NAME_MAX_LENGTH) next.name = "Name must be 80 characters or fewer.";
     if (!form.email.trim()) next.email = "An email address is needed to reply.";
     else if (!validateEmail(form.email)) next.email = "That email address does not look right.";
-    if (form.message.trim().length < 20) {
+    else if (form.email.trim().length > EMAIL_MAX_LENGTH) next.email = "Email must be 254 characters or fewer.";
+    if (form.organization.trim().length > ORGANIZATION_MAX_LENGTH) {
+      next.organization = "Organization must be 120 characters or fewer.";
+    }
+    if (form.message.trim().length < MESSAGE_MIN_LENGTH) {
       next.message = "Please share a little more detail, at least 20 characters.";
+    } else if (form.message.trim().length > MESSAGE_MAX_LENGTH) {
+      next.message = "Message must be 2000 characters or fewer.";
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -103,7 +116,7 @@ export function ContactForm() {
         <h3 className="mt-6 font-display text-[22px] font-semibold text-midnight">
           Your message has been sent.
         </h3>
-        <p className="mt-3 max-w-[380px] text-[14px] leading-relaxed text-ink/55">
+        <p className="mt-3 max-w-95 text-[14px] leading-relaxed text-ink/55">
           Thank you for reaching out. Our team typically replies within two business days.
         </p>
         <button
@@ -137,6 +150,7 @@ export function ContactForm() {
             type="text"
             value={form.name}
             onChange={(event) => update({ name: event.target.value })}
+            maxLength={NAME_MAX_LENGTH}
             className="mt-2.5 w-full rounded-xl border border-ink/12 bg-white px-4 py-3.5 text-[14.5px] text-midnight placeholder:text-ink/30 focus:border-dawn-gold focus:outline-none"
             placeholder="Jane Doe"
           />
@@ -152,6 +166,7 @@ export function ContactForm() {
             type="email"
             value={form.email}
             onChange={(event) => update({ email: event.target.value })}
+            maxLength={EMAIL_MAX_LENGTH}
             className="mt-2.5 w-full rounded-xl border border-ink/12 bg-white px-4 py-3.5 text-[14.5px] text-midnight placeholder:text-ink/30 focus:border-dawn-gold focus:outline-none"
             placeholder="jane@example.com"
           />
@@ -168,9 +183,11 @@ export function ContactForm() {
           type="text"
           value={form.organization}
           onChange={(event) => update({ organization: event.target.value })}
+          maxLength={ORGANIZATION_MAX_LENGTH}
           className="mt-2.5 w-full rounded-xl border border-ink/12 bg-white px-4 py-3.5 text-[14.5px] text-midnight placeholder:text-ink/30 focus:border-dawn-gold focus:outline-none"
           placeholder="Optional"
         />
+        <FieldError message={errors.organization} />
       </div>
 
       <div className="mt-8">
@@ -202,9 +219,14 @@ export function ContactForm() {
           rows={6}
           value={form.message}
           onChange={(event) => update({ message: event.target.value })}
+          minLength={MESSAGE_MIN_LENGTH}
+          maxLength={MESSAGE_MAX_LENGTH}
           className="mt-2.5 w-full rounded-2xl border border-ink/12 bg-white px-5 py-4 text-[14.5px] leading-relaxed text-midnight placeholder:text-ink/30 focus:border-dawn-gold focus:outline-none"
           placeholder="Tell us what you would like to discuss."
         />
+        <p className="mt-2 text-right text-[12px] text-ink/35">
+          {form.message.length}/{MESSAGE_MAX_LENGTH} characters
+        </p>
         <FieldError message={errors.message} />
       </div>
 

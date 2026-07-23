@@ -1,14 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, X, ArrowUpRight, LogIn } from "lucide-react";
+import { LanguageToggle } from "@/components/language/LanguageToggle";
 
 const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
-  { href: "/assistance", label: "Get Help" },
+  { href: "/assistance", label: "SOS / Help" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -18,13 +20,24 @@ export function Navbar() {
   return (
     <header className="sticky inset-x-0 top-0 z-50 border-b border-dawn-gold/15 bg-midnight-deep/95 shadow-[0_1px_0_rgba(245,167,88,0.15)] backdrop-blur-md">
       <nav className="container-page flex h-[76px] items-center justify-between gap-4">
-        <Link href="/" className="group flex min-w-0 items-center gap-2.5">
-          <span className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-horizon-soft">
-            <span className="absolute -bottom-2 h-4 w-4 rounded-full bg-dawn-gold transition-transform duration-700 group-hover:-translate-y-1" />
+        <Link
+          href="/"
+          prefetch={false}
+          data-no-translate
+          className="group flex min-w-0 items-center gap-2.5"
+        >
+          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-dawn-gold/45 bg-mist shadow-[0_2px_14px_rgba(245,167,88,0.24)]">
+            <Image
+              src="/images/gbv-support-mark.svg"
+              alt="Online GBV Support logo"
+              width={40}
+              height={40}
+              unoptimized
+              className="h-full w-full object-cover"
+            />
           </span>
           <span className="truncate font-display text-[18px] font-semibold tracking-tight text-mist sm:text-[19px]">
-            <span className="sm:hidden">Safe Path</span>
-            <span className="hidden sm:inline">GBV Support</span>
+            Safe Path
           </span>
         </Link>
 
@@ -33,6 +46,7 @@ export function Navbar() {
             <li key={l.href}>
               <Link
                 href={l.href}
+                prefetch={false}
                 className="whitespace-nowrap text-[14px] font-medium text-mist/75 transition-colors hover:text-dawn-gold 2xl:text-[14.5px]"
               >
                 {l.label}
@@ -42,14 +56,17 @@ export function Navbar() {
         </ul>
 
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
+          <LanguageToggle />
           <Link
             href="/track"
+            prefetch={false}
             className="whitespace-nowrap text-[14px] font-medium text-mist/75 transition-colors hover:text-dawn-gold 2xl:text-[14.5px]"
           >
             Track a case
           </Link>
           <Link
             href="/login"
+            prefetch={false}
             className="inline-flex items-center gap-1.5 whitespace-nowrap text-[14px] font-medium text-mist/75 transition-colors hover:text-dawn-gold 2xl:text-[14.5px]"
           >
             <LogIn size={15} />
@@ -57,6 +74,7 @@ export function Navbar() {
           </Link>
           <Link
             href="/report"
+            prefetch={false}
             className="inline-flex items-center gap-1.5 rounded-full bg-dawn-gold px-5 py-2.5 text-[14.5px] font-semibold text-midnight-deep shadow-[0_2px_16px_rgba(245,167,88,0.35)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
           >
             Report now
@@ -81,10 +99,14 @@ export function Navbar() {
         }`}
       >
         <div className="container-page grid grid-cols-1 gap-1 pb-6 pt-2 sm:grid-cols-2">
+          <div className="px-3 py-2 sm:col-span-2">
+            <LanguageToggle fullWidth />
+          </div>
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
+              prefetch={false}
               onClick={() => setOpen(false)}
               className="rounded-lg px-3 py-3 text-[15px] font-medium text-mist/85 hover:bg-white/5"
             >
@@ -93,6 +115,7 @@ export function Navbar() {
           ))}
           <Link
             href="/track"
+            prefetch={false}
             onClick={() => setOpen(false)}
             className="rounded-lg px-3 py-3 text-[15px] font-medium text-mist/85 hover:bg-white/5"
           >
@@ -100,6 +123,7 @@ export function Navbar() {
           </Link>
           <Link
             href="/login"
+            prefetch={false}
             onClick={() => setOpen(false)}
             className="rounded-lg px-3 py-3 text-[15px] font-medium text-mist/85 hover:bg-white/5"
           >
@@ -107,6 +131,7 @@ export function Navbar() {
           </Link>
           <Link
             href="/report"
+            prefetch={false}
             onClick={() => setOpen(false)}
             className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-dawn-gold px-5 py-3 text-[15px] font-semibold text-midnight-deep sm:col-span-2"
           >

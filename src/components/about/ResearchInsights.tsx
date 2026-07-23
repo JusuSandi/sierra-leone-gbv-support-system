@@ -29,8 +29,10 @@ export function ResearchInsights() {
   return (
     <section className="bg-mist py-24">
       <div className="container-page">
-        <div className="mb-4 max-w-[600px]">
-          <p className="eyebrow mb-4 text-dusk">What we heard</p>
+        <div className="mb-4 max-w-150">
+          <p className="mb-4 inline-flex rounded-full bg-dawn-gold px-5 py-2.5 text-[15px] font-extrabold uppercase tracking-wide text-midnight-deep shadow-[0_4px_18px_rgba(245,167,88,0.35)] sm:text-[16px]">
+            What we heard
+          </p>
           <h2 className="text-balance font-display text-[30px] font-semibold leading-tight text-midnight sm:text-[36px]">
             60 conversations shaped this platform.
           </h2>
@@ -55,7 +57,7 @@ export function ResearchInsights() {
                 <p className="font-display text-[19px] italic leading-snug text-midnight">
                   {item.quote}
                 </p>
-                <p className="mt-6 text-[12.5px] uppercase tracking-[0.1em] text-ink/40">
+                <p className="mt-6 text-[12.5px] uppercase tracking-widest text-ink/40">
                   {item.context}
                 </p>
               </motion.div>

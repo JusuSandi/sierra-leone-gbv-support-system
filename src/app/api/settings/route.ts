@@ -28,17 +28,25 @@ function readNumber(value: unknown, fallback: number, min: number, max: number) 
 
 export async function GET(request: NextRequest) {
   return withApiTiming(request, "/api/settings", async () => {
-    const { response } = await requireSession(request);
-    if (response) return response;
+    try {
+      const { response } = await requireSession(request);
+      if (response) return response;
 
-    const payload = await getOrSetServerCache("api:settings", async () => {
-      await connectToDatabase();
-      const settings = await getOrCreateSystemSettings();
-      return { settings: serializeSystemSettings(settings) };
-    });
-    return NextResponse.json(payload, {
-      headers: { "Cache-Control": "private, max-age=60, stale-while-revalidate=120" },
-    });
+      const payload = await getOrSetServerCache("api:settings", async () => {
+        await connectToDatabase();
+        const settings = await getOrCreateSystemSettings();
+        return { settings: serializeSystemSettings(settings) };
+      });
+      return NextResponse.json(payload, {
+        headers: { "Cache-Control": "private, max-age=60, stale-while-revalidate=120" },
+      });
+    } catch (error) {
+      console.error("GET /api/settings error:", error);
+      return NextResponse.json(
+        { message: "Unable to load settings." },
+        { status: 500 },
+      );
+    }
   });
 }
 

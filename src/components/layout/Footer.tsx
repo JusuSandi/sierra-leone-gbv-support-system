@@ -17,7 +17,7 @@ export function Footer() {
 
         <div className="grid grid-cols-1 gap-12 pb-16 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
-            <span className="font-display text-[19px] font-semibold text-mist">
+            <span className="font-display text-[24px] font-semibold text-mist">
               Safe&nbsp;Path
             </span>
             <p className="mt-4 text-[13.5px] leading-relaxed text-mist/50">
@@ -47,7 +47,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/assistance" className="hover:text-dawn-gold">
-                  Find support near you
+                  SOS and support locator
                 </Link>
               </li>
             </ul>

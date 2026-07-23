@@ -1,13 +1,12 @@
 import { connectToDatabase } from "@/lib/mongodb";
 import { serializeQuery, serializeReport } from "@/lib/serializers";
 import { getOrSetServerCache } from "@/lib/server-cache";
+import { assignedCaseQuery } from "@/lib/case-access";
 import ContactQuery from "@/models/ContactQuery";
 import Report from "@/models/Report";
-import type { CaseStage, DashboardStats } from "@/types";
+import type { CaseStage, DashboardStats, SessionUser } from "@/types";
 
 const stageOrder: CaseStage[] = ["received", "in-review", "in-progress", "resolved"];
-const DASHBOARD_STATS_CACHE_KEY = "api:dashboard-stats";
-
 function daysAgo(n: number) {
   const d = new Date();
   d.setDate(d.getDate() - n);
@@ -15,11 +14,12 @@ function daysAgo(n: number) {
   return d;
 }
 
-async function buildDashboardStats(): Promise<{ stats: DashboardStats }> {
+async function buildDashboardStats(user: SessionUser): Promise<{ stats: DashboardStats }> {
   await connectToDatabase();
 
   const weekAgo = daysAgo(7);
   const trendStart = daysAgo(6);
+  const caseFilter: Record<string, any> = assignedCaseQuery(user);
 
   const [
     totalCases,
@@ -35,23 +35,25 @@ async function buildDashboardStats(): Promise<{ stats: DashboardStats }> {
     recentReports,
     recentQueries,
   ] = await Promise.all([
-    Report.countDocuments(),
-    Report.countDocuments({ stage: "resolved" }),
-    Report.countDocuments({ "report.urgency": "immediate", stage: { $ne: "resolved" } }),
-    Report.countDocuments({ assignedOfficer: null }),
-    Report.countDocuments({ stage: "resolved", updatedAt: { $gte: weekAgo } }),
+    Report.countDocuments(caseFilter),
+    Report.countDocuments({ ...caseFilter, stage: "resolved" }),
+    Report.countDocuments({ ...caseFilter, "report.urgency": "immediate", stage: { $ne: "resolved" } }),
+    user.role === "case-manager" ? Promise.resolve(0) : Report.countDocuments({ assignedOfficer: null }),
+    Report.countDocuments({ ...caseFilter, stage: "resolved", updatedAt: { $gte: weekAgo } }),
     ContactQuery.countDocuments(),
     ContactQuery.countDocuments({ status: { $ne: "resolved" } }),
     Report.aggregate<{ _id: CaseStage; count: number }>([
+      { $match: caseFilter },
       { $group: { _id: "$stage", count: { $sum: 1 } } },
     ]),
     Report.aggregate<{ _id: string; count: number }>([
+      { $match: caseFilter },
       { $unwind: "$report.incidentTypes" },
       { $group: { _id: "$report.incidentTypes", count: { $sum: 1 } } },
       { $sort: { count: -1 } },
     ]),
     Report.aggregate<{ _id: string; count: number }>([
-      { $match: { submittedAt: { $gte: trendStart } } },
+      { $match: { ...caseFilter, submittedAt: { $gte: trendStart } } },
       {
         $group: {
           _id: { $dateToString: { format: "%Y-%m-%d", date: "$submittedAt" } },
@@ -59,7 +61,7 @@ async function buildDashboardStats(): Promise<{ stats: DashboardStats }> {
         },
       },
     ]),
-    Report.find().populate("assignedOfficer").sort({ submittedAt: -1 }).limit(6).lean(),
+    Report.find(caseFilter).populate("assignedOfficer").sort({ submittedAt: -1 }).limit(6).lean(),
     ContactQuery.find().sort({ submittedAt: -1 }).limit(4).lean(),
   ]);
 
@@ -105,6 +107,8 @@ async function buildDashboardStats(): Promise<{ stats: DashboardStats }> {
   };
 }
 
-export function getDashboardStatsPayload() {
-  return getOrSetServerCache(DASHBOARD_STATS_CACHE_KEY, buildDashboardStats);
+export function getDashboardStatsPayload(user: SessionUser) {
+  return getOrSetServerCache(`api:dashboard-stats:${user.role}:${user.id}`, () =>
+    buildDashboardStats(user),
+  );
 }

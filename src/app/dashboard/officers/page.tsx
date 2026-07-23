@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { AlertCircle, Loader2, MapPin, Pencil, Plus, Save, Trash2, X } from "lucide-react";
+import { AlertCircle, Loader2, MapPin, Pencil, Plus, Save, Search, Trash2, X } from "lucide-react";
 import { OfficerAvatar } from "@/components/dashboard/Badges";
 import { Topbar } from "@/components/dashboard/Topbar";
 import { listCases, type StoredCase } from "@/lib/case-store";
@@ -50,6 +50,7 @@ export default function OfficersPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const caseCounts = useMemo(() => {
     const counts = new Map<string, { assigned: number; open: number }>();
@@ -169,6 +170,19 @@ export default function OfficersPage() {
   const isAdmin = currentUser?.role === "superadmin" || currentUser?.role === "admin";
   const canManageOfficials = currentUser?.role === "superadmin";
 
+  const filteredOfficers = useMemo(() => {
+    if (!searchQuery.trim()) return officers;
+    const query = searchQuery.toLowerCase().trim();
+    return officers.filter((officer) => {
+      return (
+        officer.name.toLowerCase().includes(query) ||
+        officer.email.toLowerCase().includes(query) ||
+        officer.region.toLowerCase().includes(query) ||
+        roleLabels[officer.role].toLowerCase().includes(query)
+      );
+    });
+  }, [officers, searchQuery]);
+
   return (
     <>
       <Topbar title="Officers" subtitle="Everyone with access to the Safe Path case console" />
@@ -253,11 +267,54 @@ export default function OfficersPage() {
           </div>
         )}
 
+        {!loading && officers.length > 0 && (
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative flex-1">
+              <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink/35" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search by name, email, region, or role..."
+                className="w-full rounded-xl border border-ink/10 bg-white py-2.5 pl-10 pr-4 text-[13px] text-midnight placeholder:text-ink/35 focus:border-dawn-gold focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-ink/30 transition-colors hover:text-ink/60"
+                  aria-label="Clear search"
+                >
+                  <X size={14} />
+                </button>
+              )}
+            </div>
+            {searchQuery && (
+              <p className="text-[12.5px] text-ink/45">
+                {filteredOfficers.length} of {officers.length} officer{officers.length !== 1 ? "s" : ""}
+              </p>
+            )}
+          </div>
+        )}
+
         {loading ? (
           <div className="h-44 animate-pulse rounded-2xl bg-ink/5" />
+        ) : filteredOfficers.length === 0 && searchQuery ? (
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-ink/8 bg-white py-16 text-ink/40">
+            <Search size={28} className="mb-3 text-ink/20" />
+            <p className="text-[14px] font-medium text-ink/55">No officers found</p>
+            <p className="mt-1 text-[12.5px]">Try a different search term.</p>
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="mt-4 rounded-full bg-midnight/8 px-4 py-2 text-[12.5px] font-medium text-midnight transition-colors hover:bg-midnight/12"
+            >
+              Clear search
+            </button>
+          </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {officers.map((officer) => {
+            {filteredOfficers.map((officer) => {
               const counts = caseCounts.get(officer.id) ?? { assigned: 0, open: 0 };
               const isEditing = editingOfficerId === officer.id;
               const isWorking = workingOfficerId === officer.id;

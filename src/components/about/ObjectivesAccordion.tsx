@@ -17,13 +17,13 @@ const objectives = [
   },
   {
     icon: KeyRound,
-    title: "Survivor Case Tracking Number",
-    body: "A private, unique code generated at submission. It is the only way to check status, with nothing tying it back to survivor identity.",
+    title: "Survivor Case Tracking Portal",
+    body: "A private portal where survivors use their unique tracking code to see case status, referrals, safe messages, appointments, and support updates.",
   },
   {
     icon: Siren,
     title: "Emergency SOS & Resource Locator",
-    body: "One-tap access to urgent help and a distance-aware directory of medical, legal, counseling, and shelter services for urgent moments.",
+    body: "One-tap emergency calls plus a distance-aware locator with filters and map directions for medical, legal, counseling, and shelter services.",
   },
 ];
 
@@ -34,7 +34,9 @@ export function ObjectivesAccordion() {
     <section className="bg-mist py-24">
       <div className="container-page">
         <div className="mb-12 max-w-140">
-          <p className="eyebrow mb-4 text-dusk">What we set out to build</p>
+          <p className="mb-4 inline-flex rounded-full bg-dawn-gold px-5 py-2.5 text-[15px] font-extrabold uppercase tracking-wide text-midnight-deep shadow-[0_4px_18px_rgba(245,167,88,0.35)] sm:text-[16px]">
+            What we set out to build
+          </p>
           <h2 className="text-balance font-display text-[30px] font-semibold leading-tight text-midnight sm:text-[36px]">
             Four modules, one coordinated system.
           </h2>

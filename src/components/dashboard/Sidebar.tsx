@@ -55,7 +55,7 @@ export function Sidebar() {
             <ShieldHalf size={16} strokeWidth={2.5} />
           </span>
           <div>
-            <p className="font-display text-[15px] font-semibold leading-tight text-mist">Safe Path</p>
+            <p className="font-display text-[18px] font-semibold leading-tight text-mist">Safe Path</p>
             <p className="text-[10.5px] font-medium uppercase tracking-[0.16em] text-mist/40">
               Officer console
             </p>

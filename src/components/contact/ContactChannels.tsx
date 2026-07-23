@@ -33,7 +33,9 @@ export function ContactChannels() {
     <section className="relative overflow-hidden bg-safe-teal-deep py-20">
       <div className="container-page relative">
         <div className="mb-12 max-w-140">
-          <p className="eyebrow mb-4 text-dawn-soft">Before you use this form</p>
+          <p className="mb-4 inline-flex rounded-full bg-dawn-gold px-5 py-2.5 text-[15px] font-extrabold uppercase tracking-wide text-midnight-deep shadow-[0_4px_18px_rgba(245,167,88,0.35)] sm:text-[16px]">
+            Before you use this form
+          </p>
           <h2 className="text-balance font-display text-[28px] font-semibold leading-tight text-mist sm:text-[32px]">
             Some things are faster to handle elsewhere.
           </h2>

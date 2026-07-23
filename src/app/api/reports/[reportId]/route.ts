@@ -7,6 +7,8 @@ import { readJsonBody } from "@/lib/request-json";
 import { serializeReport } from "@/lib/serializers";
 import { clearServerCache } from "@/lib/server-cache";
 import { getOrCreateSystemSettings } from "@/lib/system-settings-server";
+import { canAccessCase, caseAccessDeniedResponse, isAdminUser } from "@/lib/case-access";
+import { createNotification } from "@/lib/notify";
 import Report from "@/models/Report";
 import User from "@/models/User";
 import type { CaseStage } from "@/types";
@@ -25,18 +27,38 @@ export async function GET(
   context: { params: Promise<{ reportId: string }> },
 ) {
   return withApiTiming(request, "/api/reports/[reportId]", async () => {
-    const { response } = await requireSession(request);
-    if (response) return response;
+    try {
+      const { user, response } = await requireSession(request);
+      if (response) return response;
 
-    await connectToDatabase();
-    const { reportId } = await context.params;
-    const report = await findReport(reportId);
+      await connectToDatabase();
+      const { reportId } = await context.params;
+      const report = await findReport(reportId);
 
-    if (!report) {
-      return NextResponse.json({ message: "Case not found." }, { status: 404 });
+      console.log("[GET /api/reports/[reportId]]", {
+        reportId,
+        user: { id: user!.id, role: user!.role, name: user!.name },
+        found: !!report,
+        assignedOfficer: report?.assignedOfficer
+          ? typeof report.assignedOfficer === "object"
+            ? JSON.stringify(report.assignedOfficer).slice(0, 200)
+            : String(report.assignedOfficer)
+          : null,
+      });
+
+      if (!report) {
+        return NextResponse.json({ message: "Case not found." }, { status: 404 });
+      }
+      if (!canAccessCase(user!, report)) return caseAccessDeniedResponse();
+
+      return NextResponse.json({ case: serializeReport(report) });
+    } catch (error) {
+      console.error("GET /api/reports/[reportId] error:", error);
+      return NextResponse.json(
+        { message: "Unable to load this case." },
+        { status: 500 },
+      );
     }
-
-    return NextResponse.json({ case: serializeReport(report) });
   });
 }
 
@@ -64,6 +86,7 @@ export async function PATCH(
       if (!report) {
         return NextResponse.json({ message: "Case not found." }, { status: 404 });
       }
+      if (!canAccessCase(user!, report)) return caseAccessDeniedResponse();
 
       if (body.stage !== undefined) {
         if (!stages.includes(body.stage)) {
@@ -83,6 +106,13 @@ export async function PATCH(
       }
 
       if (body.assignedOfficerId !== undefined) {
+        if (!isAdminUser(user)) {
+          return NextResponse.json(
+            { message: "Only admins can assign or reassign cases." },
+            { status: 403 },
+          );
+        }
+
         if (!settings.allowCaseManagerAssignments) {
           return NextResponse.json(
             { message: "Case manager assignments are currently disabled by system settings." },
@@ -128,7 +158,65 @@ export async function PATCH(
       }
 
       clearServerCache("api:reports");
+      clearServerCache("api:referrals");
       clearServerCache("api:dashboard-stats");
+
+      // --- Generate notifications ---
+      const caseHref = `/dashboard/cases/${encodeURIComponent(reportId)}`;
+      const stageLabels: Record<CaseStage, string> = {
+        received: "Received",
+        "in-review": "In Review",
+        "in-progress": "In Progress",
+        resolved: "Resolved",
+      };
+
+      // Notify when case is assigned to an officer
+      if (body.assignedOfficerId !== undefined && report.assignedOfficer) {
+        const assignedId = report.assignedOfficer.toString
+          ? report.assignedOfficer.toString()
+          : String(report.assignedOfficer);
+        await createNotification({
+          userId: assignedId,
+          title: "Case Assigned to You",
+          body: `Case ${reportId.toUpperCase()} has been assigned to you by ${user!.name}.`,
+          href: caseHref,
+        });
+        // Also notify admins (excluding the actor)
+        await createNotification({
+          userId: user!.id,
+          title: "Case Assignment Updated",
+          body: `Case ${reportId.toUpperCase()} has been ${body.assignedOfficerId ? "assigned" : "unassigned"}.`,
+          href: caseHref,
+        });
+      }
+
+      // Notify when stage changes
+      if (body.stage !== undefined) {
+        await createNotification({
+          userId: user!.id,
+          title: "Case Status Updated",
+          body: `Case ${reportId.toUpperCase()} status changed to "${stageLabels[body.stage]}".`,
+          href: caseHref,
+        });
+      }
+
+      // Notify when a note is added
+      if (note && note.length > 0) {
+        // Notify the assigned officer (if different from the author)
+        if (report.assignedOfficer) {
+          const assignedId = report.assignedOfficer.toString
+            ? report.assignedOfficer.toString()
+            : String(report.assignedOfficer);
+          if (assignedId !== user!.id) {
+            await createNotification({
+              userId: assignedId,
+              title: "New Case Note",
+              body: `${user!.name} added a note to case ${reportId.toUpperCase()}.`,
+              href: caseHref,
+            });
+          }
+        }
+      }
 
       return NextResponse.json({ case: serializeReport(updated) });
     } catch (error) {

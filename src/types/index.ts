@@ -11,6 +11,19 @@ export type ReferralStatus = "planned" | "sent" | "completed" | "cancelled";
 
 export type ServiceCategory = "medical" | "legal" | "psychosocial" | "shelter";
 
+export type CaseMessageSender = "survivor" | "officer";
+
+export type CaseAppointmentStatus = "scheduled" | "completed" | "cancelled";
+
+export type SurvivorActionType =
+  | "support-received"
+  | "support-not-received"
+  | "closure-approved"
+  | "reopen-request"
+  | "complaint";
+
+export type SurvivorActionStatus = "new" | "reviewed" | "resolved";
+
 export interface SupportService {
   id: string;
   name: string;
@@ -72,6 +85,9 @@ export interface CaseTrackingResult {
   stage: CaseStage;
   updatedAt: string;
   referrals: CaseReferral[];
+  messages: CaseMessage[];
+  appointments: CaseAppointment[];
+  actions: SurvivorAction[];
 }
 
 export interface CaseReferral {
@@ -84,6 +100,44 @@ export interface CaseReferral {
   createdByName: string;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface CaseMessage {
+  id: string;
+  reportId: string;
+  sender: CaseMessageSender;
+  senderName: string;
+  body: string;
+  createdAt: string;
+}
+
+export interface CaseAppointment {
+  id: string;
+  reportId: string;
+  serviceName: string;
+  scheduledFor: string;
+  location: string;
+  notes: string;
+  status: CaseAppointmentStatus;
+  createdByName: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SurvivorAction {
+  id: string;
+  reportId: string;
+  type: SurvivorActionType;
+  status: SurvivorActionStatus;
+  body: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CaseSupport {
+  messages: CaseMessage[];
+  appointments: CaseAppointment[];
+  actions: SurvivorAction[];
 }
 
 export interface StoredQuery {

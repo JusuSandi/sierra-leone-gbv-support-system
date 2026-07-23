@@ -18,17 +18,25 @@ const REGION_MAX_LENGTH = 80;
 
 export async function GET(request: NextRequest) {
   return withApiTiming(request, "/api/users", async () => {
-    const { response } = await requireSession(request);
-    if (response) return response;
+    try {
+      const { response } = await requireSession(request);
+      if (response) return response;
 
-    const payload = await getOrSetServerCache("api:users:active", async () => {
-      await ensureDefaultAdmin();
-      const users = await User.find({ status: "active" }).sort({ role: 1, name: 1 }).lean();
-      return { users: users.map(serializeUser) };
-    });
-    return NextResponse.json(payload, {
-      headers: { "Cache-Control": "private, max-age=60, stale-while-revalidate=120" },
-    });
+      const payload = await getOrSetServerCache("api:users:active", async () => {
+        await ensureDefaultAdmin();
+        const users = await User.find({ status: "active" }).sort({ role: 1, name: 1 }).lean();
+        return { users: users.map(serializeUser) };
+      });
+      return NextResponse.json(payload, {
+        headers: { "Cache-Control": "private, max-age=60, stale-while-revalidate=120" },
+      });
+    } catch (error) {
+      console.error("GET /api/users error:", error);
+      return NextResponse.json(
+        { message: "Unable to load officers." },
+        { status: 500 },
+      );
+    }
   });
 }
 

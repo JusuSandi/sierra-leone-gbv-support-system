@@ -8,6 +8,10 @@ function isNotFound(error: unknown) {
   return error instanceof Error && "status" in error && error.status === 404;
 }
 
+function isAccessDenied(error: unknown) {
+  return error instanceof Error && "status" in error && error.status === 403;
+}
+
 export async function saveCase(report: ReportFormData): Promise<StoredCase> {
   const data = await apiRequest<{ case: StoredCase }>("/api/reports", {
     method: "POST",
@@ -21,8 +25,11 @@ export async function findCase(code: string): Promise<StoredCase | null> {
     const data = await apiRequest<{ case: StoredCase }>(`/api/reports/${encodeURIComponent(code)}`);
     return data.case;
   } catch (error) {
-    if (isNotFound(error)) return null;
-    throw error;
+    if (isNotFound(error) || isAccessDenied(error)) return null;
+    // For any other error (network, 500, etc.), still return null so the
+    // caller can show a friendly empty state instead of crashing.
+    console.warn(`findCase(${code}) failed:`, error);
+    return null;
   }
 }
 

@@ -9,11 +9,13 @@ import {
 import { requireSession } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
 import { withApiTiming } from "@/lib/performance";
+import { rateLimit } from "@/lib/rate-limit";
 import { generateTrackingCode } from "@/lib/tracking-code";
 import { readJsonBody } from "@/lib/request-json";
 import { serializeReport } from "@/lib/serializers";
 import { getOrCreateSystemSettings } from "@/lib/system-settings-server";
 import { clearServerCache, getOrSetServerCache } from "@/lib/server-cache";
+import { isCaseManager } from "@/lib/case-access";
 import Notification from "@/models/Notification";
 import Report from "@/models/Report";
 import User from "@/models/User";
@@ -86,43 +88,53 @@ async function uniqueTrackingCode() {
 
 export async function GET(request: NextRequest) {
   return withApiTiming(request, "/api/reports", async () => {
-    const { response } = await requireSession(request);
-    if (response) return response;
+    try {
+      const { user, response } = await requireSession(request);
+      if (response) return response;
 
-    const { searchParams } = new URL(request.url);
-    const status = searchParams.get("status");
-    const urgency = searchParams.get("urgency");
-    const assigned = searchParams.get("assigned");
+      const { searchParams } = new URL(request.url);
+      const status = searchParams.get("status");
+      const urgency = searchParams.get("urgency");
+      const assigned = searchParams.get("assigned");
 
-    let reportsQuery = Report.find();
-    if (status && status !== "all") {
-      reportsQuery = status === "open"
-        ? reportsQuery.where("stage").ne("resolved")
-        : reportsQuery.where("stage").equals(status);
+      const query: Record<string, any> = {};
+      if (status && status !== "all") {
+        query.stage = status === "open" ? { $ne: "resolved" } : status;
+      }
+      if (urgency) query["report.urgency"] = urgency;
+      if (isCaseManager(user)) query.assignedOfficer = user!.id;
+      else if (assigned === "unassigned") query.assignedOfficer = null;
+
+      const cacheKey = `api:reports:${user!.role}:${user!.id}:${searchParams.toString()}`;
+      const payload = await getOrSetServerCache(cacheKey, async () => {
+        await connectToDatabase();
+        const reports = await Report.find(query)
+          .populate("assignedOfficer")
+          .sort({ submittedAt: -1 })
+          .limit(500)
+          .lean();
+
+        return { cases: reports.map(serializeReport) };
+      });
+
+      return NextResponse.json(payload, {
+        headers: { "Cache-Control": "private, max-age=60, stale-while-revalidate=120" },
+      });
+    } catch (error) {
+      console.error("GET /api/reports error:", error);
+      return NextResponse.json(
+        { message: "Unable to load cases." },
+        { status: 500 },
+      );
     }
-    if (urgency) reportsQuery = reportsQuery.where("report.urgency").equals(urgency);
-    if (assigned === "unassigned") reportsQuery = reportsQuery.where("assignedOfficer").equals(null);
-
-    const cacheKey = `api:reports:${searchParams.toString()}`;
-    const payload = await getOrSetServerCache(cacheKey, async () => {
-      await connectToDatabase();
-      const reports = await reportsQuery
-        .populate("assignedOfficer")
-        .sort({ submittedAt: -1 })
-        .limit(500)
-        .lean();
-
-      return { cases: reports.map(serializeReport) };
-    });
-
-    return NextResponse.json(payload, {
-      headers: { "Cache-Control": "private, max-age=60, stale-while-revalidate=120" },
-    });
   });
 }
 
 export async function POST(request: NextRequest) {
   return withApiTiming(request, "/api/reports", async () => {
+    const limited = rateLimit(request, "reports:create", { limit: 20, windowMs: 60_000 });
+    if (limited) return limited;
+
     try {
       await connectToDatabase();
       const settings = await getOrCreateSystemSettings();

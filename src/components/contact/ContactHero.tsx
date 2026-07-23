@@ -6,7 +6,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 export function ContactHero() {
   return (
-    <section className="relative overflow-hidden bg-horizon pt-19">
+    <section className="relative overflow-hidden bg-horizon">
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] overflow-hidden">
         <svg
           viewBox="0 0 1440 300"
@@ -26,7 +26,7 @@ export function ContactHero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease }}
-          className="eyebrow mb-6"
+          className="mb-6 inline-flex rounded-full bg-dawn-gold px-5 py-2.5 text-[15px] font-extrabold uppercase tracking-wide text-midnight-deep shadow-[0_4px_18px_rgba(245,167,88,0.35)] sm:text-[16px]"
         >
           Contact
         </motion.p>

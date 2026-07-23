@@ -24,9 +24,11 @@ cached.dbName ??= null;
 globalThis.mongooseCache = cached;
 
 const DATABASE_NAME = "Gender_Based_Reporting_System";
-const CONNECTION_TIMEOUT_MS = Number(process.env.MONGODB_CONNECT_TIMEOUT_MS ?? 2000);
-const SOCKET_TIMEOUT_MS = Number(process.env.MONGODB_SOCKET_TIMEOUT_MS ?? 20000);
-const DOH_TIMEOUT_MS = Number(process.env.MONGODB_DOH_TIMEOUT_MS ?? 1500);
+const CONNECTION_TIMEOUT_MS = Number(process.env.MONGODB_CONNECT_TIMEOUT_MS ?? 10000);
+const SOCKET_TIMEOUT_MS = Number(process.env.MONGODB_SOCKET_TIMEOUT_MS ?? 30000);
+const DOH_TIMEOUT_MS = Number(process.env.MONGODB_DOH_TIMEOUT_MS ?? 3000);
+const MAX_CONNECT_RETRIES = 3;
+const CONNECT_RETRY_DELAY_MS = 1000;
 const MAX_POOL_SIZE = readIntegerEnv("MONGODB_MAX_POOL_SIZE", 50, 1);
 const MIN_POOL_SIZE = Math.min(readIntegerEnv("MONGODB_MIN_POOL_SIZE", 0, 0), MAX_POOL_SIZE);
 const DEFAULT_DNS_SERVERS = ["8.8.8.8", "1.1.1.1"];
@@ -63,10 +65,10 @@ type MongooseTimingContext = {
 type MongooseHookNext = () => void;
 type MongooseHookErrorNext = (error: Error) => void;
 type MongooseSchemaWithHooks = {
-  pre(pattern: RegExp | string, fn: (this: MongooseTimingContext, next: MongooseHookNext) => void): void;
+  pre(pattern: RegExp | string, fn: (this: MongooseTimingContext, next?: MongooseHookNext) => void): void;
   post(
     pattern: RegExp | string,
-    fn: (this: MongooseTimingContext, result: unknown, next: MongooseHookNext) => void,
+    fn: (this: MongooseTimingContext, result: unknown, next?: MongooseHookNext) => void,
   ): void;
   post(
     pattern: RegExp | string,
@@ -74,7 +76,7 @@ type MongooseSchemaWithHooks = {
       this: MongooseTimingContext,
       error: Error,
       result: unknown,
-      next: MongooseHookErrorNext,
+      next?: MongooseHookErrorNext,
     ) => void,
   ): void;
 };
@@ -93,7 +95,13 @@ function readIntegerEnv(name: string, fallback: number, minimum: number) {
 
 function getMongooseModelName(context: MongooseTimingContext) {
   const model = context.model;
-  if (typeof model === "function") return model().modelName ?? "mongoose";
+  if (typeof model === "function") {
+    try {
+      return model()?.modelName ?? "mongoose";
+    } catch {
+      return "mongoose";
+    }
+  }
 
   return (
     model?.modelName ??
@@ -104,13 +112,18 @@ function getMongooseModelName(context: MongooseTimingContext) {
   );
 }
 
+function maybeNext(next?: MongooseHookNext) {
+  if (typeof next === "function") next();
+}
+
+function maybeNextError(error: Error, next?: MongooseHookErrorNext) {
+  if (typeof next === "function") next(error);
+}
+
 function installMongooseTimingPlugin() {
   const globalKey = "__safePathMongooseTimingPluginInstalled";
   const globalState = globalThis as typeof globalThis & Record<string, boolean | undefined>;
   if (globalState[globalKey]) return;
-
-  globalState[globalKey] = true;
-  return;
 
   const timedOps =
     /^(aggregate|count|countDocuments|deleteMany|deleteOne|estimatedDocumentCount|exists|find|findOne|findOneAndDelete|findOneAndReplace|findOneAndUpdate|replaceOne|update|updateMany|updateOne)$/;
@@ -120,7 +133,7 @@ function installMongooseTimingPlugin() {
 
     timedSchema.pre(timedOps, function (this: MongooseTimingContext, next) {
       this.__safePathPerfStart = nowMs();
-      next();
+      maybeNext(next);
     });
 
     timedSchema.post(timedOps, function (this: MongooseTimingContext, _result, next) {
@@ -128,7 +141,7 @@ function installMongooseTimingPlugin() {
       if (started) {
         logTiming("db", `${getMongooseModelName(this)}.${this.op ?? "query"}`, nowMs() - started);
       }
-      next();
+      maybeNext(next);
     });
 
     timedSchema.post(
@@ -137,7 +150,7 @@ function installMongooseTimingPlugin() {
         this: MongooseTimingContext,
         error: Error,
         _result: unknown,
-        next: MongooseHookErrorNext,
+        next?: MongooseHookErrorNext,
       ) {
       const started = this.__safePathPerfStart;
       if (started) {
@@ -145,13 +158,13 @@ function installMongooseTimingPlugin() {
           error: error.name,
         });
       }
-      next(error);
+      maybeNextError(error, next);
       },
     );
 
     timedSchema.pre("save", function (this: MongooseTimingContext, next) {
       this.__safePathPerfStart = nowMs();
-      next();
+      maybeNext(next);
     });
 
     timedSchema.post("save", function (this: MongooseTimingContext, _doc, next) {
@@ -159,7 +172,7 @@ function installMongooseTimingPlugin() {
       if (started) {
         logTiming("db", `${getMongooseModelName(this)}.save`, nowMs() - started);
       }
-      next();
+      maybeNext(next);
     });
 
     timedSchema.post(
@@ -168,7 +181,7 @@ function installMongooseTimingPlugin() {
         this: MongooseTimingContext,
         error: Error,
         _doc: unknown,
-        next: MongooseHookErrorNext,
+        next?: MongooseHookErrorNext,
       ) {
       const started = this.__safePathPerfStart;
       if (started) {
@@ -176,7 +189,7 @@ function installMongooseTimingPlugin() {
           error: error.name,
         });
       }
-      next(error);
+      maybeNextError(error, next);
       },
     );
   });
@@ -376,6 +389,36 @@ export function isDatabaseConnectionError(error: unknown) {
   );
 }
 
+async function connectWithRetry(
+  connectionUri: string,
+  lookup: LookupFunction | undefined,
+  retriesLeft: number,
+): Promise<typeof mongoose> {
+  try {
+    return await timed("db", "mongoose connect", () =>
+      mongoose.connect(connectionUri, {
+        bufferCommands: false,
+        dbName: DATABASE_NAME,
+        lookup,
+        maxPoolSize: MAX_POOL_SIZE,
+        minPoolSize: MIN_POOL_SIZE,
+        serverSelectionTimeoutMS: CONNECTION_TIMEOUT_MS,
+        connectTimeoutMS: CONNECTION_TIMEOUT_MS,
+        socketTimeoutMS: SOCKET_TIMEOUT_MS,
+      }),
+    );
+  } catch (error) {
+    if (retriesLeft > 0 && isDatabaseConnectionError(error)) {
+      console.warn(
+        `MongoDB connection failed, retrying in ${CONNECT_RETRY_DELAY_MS}ms... (${retriesLeft} retries left)`,
+      );
+      await new Promise((resolve) => setTimeout(resolve, CONNECT_RETRY_DELAY_MS));
+      return connectWithRetry(connectionUri, lookup, retriesLeft - 1);
+    }
+    throw error;
+  }
+}
+
 export async function connectToDatabase() {
   if (cached.conn && cached.dbName === DATABASE_NAME) return cached.conn;
 
@@ -402,18 +445,7 @@ export async function connectToDatabase() {
     });
 
     cached.dbName = DATABASE_NAME;
-    cached.promise = timed("db", "mongoose connect", () =>
-      mongoose.connect(connectionUri, {
-        bufferCommands: false,
-        dbName: DATABASE_NAME,
-        lookup,
-        maxPoolSize: MAX_POOL_SIZE,
-        minPoolSize: MIN_POOL_SIZE,
-        serverSelectionTimeoutMS: CONNECTION_TIMEOUT_MS,
-        connectTimeoutMS: CONNECTION_TIMEOUT_MS,
-        socketTimeoutMS: SOCKET_TIMEOUT_MS,
-      }),
-    );
+    cached.promise = connectWithRetry(connectionUri, lookup, MAX_CONNECT_RETRIES);
   }
 
   try {

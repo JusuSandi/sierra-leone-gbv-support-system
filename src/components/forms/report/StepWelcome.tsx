@@ -50,7 +50,9 @@ export function StepWelcome({ onStart }: { onStart: () => void }) {
         </p>
       </div>
 
-      <p className="eyebrow mb-4 text-dusk">Before you begin</p>
+      <p className="mb-4 inline-flex rounded-full bg-dawn-gold px-5 py-2.5 text-[15px] font-extrabold uppercase tracking-wide text-midnight-deep shadow-[0_4px_18px_rgba(245,167,88,0.35)] sm:text-[16px]">
+        Before you begin
+      </p>
       <h1 className="text-balance font-display text-[30px] font-semibold leading-tight text-midnight sm:text-[38px]">
         Tell us what happened, in your own words and time.
       </h1>

@@ -46,7 +46,7 @@ export function ActionCards() {
       <div className="container-page">
         <div className="mb-12 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="max-w-150">
-            <p className="section-pill mb-4">
+            <p className="mb-4 inline-flex rounded-full bg-dawn-gold px-5 py-2.5 text-[15px] font-extrabold uppercase tracking-wide text-midnight-deep shadow-[0_4px_18px_rgba(245,167,88,0.35)] sm:text-[16px]">
               What the system does
             </p>
             <h2 className="text-balance font-display text-[32px] font-semibold leading-tight text-midnight sm:text-[38px]">

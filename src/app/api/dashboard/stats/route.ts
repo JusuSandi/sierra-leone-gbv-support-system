@@ -8,10 +8,10 @@ export const runtime = "nodejs";
 export async function GET(request: NextRequest) {
   return withApiTiming(request, "/api/dashboard/stats", async () => {
     try {
-      const { response } = await requireSession(request);
+      const { user, response } = await requireSession(request);
       if (response) return response;
 
-      const statsPayload = await getDashboardStatsPayload();
+      const statsPayload = await getDashboardStatsPayload(user!);
       return NextResponse.json(statsPayload, {
         headers: { "Cache-Control": "private, max-age=60, stale-while-revalidate=120" },
       });

@@ -5,8 +5,12 @@ export type { CaseReferral, ReferralStatus };
 
 export async function listCaseReferrals(reportId?: string): Promise<CaseReferral[]> {
   const url = reportId ? `/api/referrals?reportId=${encodeURIComponent(reportId)}` : "/api/referrals";
-  const data = await apiRequest<{ referrals: CaseReferral[] }>(url);
-  return data.referrals;
+  try {
+    const data = await apiRequest<{ referrals: CaseReferral[] }>(url);
+    return data.referrals;
+  } catch {
+    return [];
+  }
 }
 
 export async function createReferral(input: {

@@ -50,13 +50,13 @@ function LoginInner() {
     <main className="min-h-screen bg-midnight-deep px-4 py-10 text-mist">
       <Link
         href="/"
-        className="mx-auto mb-5 flex w-full max-w-[1060px] items-center gap-2 text-[13px] font-semibold text-mist/70 transition-colors hover:text-dawn-gold"
+        className="mx-auto mb-5 flex w-full max-w-265 items-center gap-2 text-[13px] font-semibold text-mist/70 transition-colors hover:text-dawn-gold"
       >
         <ArrowLeft size={16} />
         Back
       </Link>
-      <div className="mx-auto flex min-h-[calc(100vh-80px)] max-w-[1060px] items-center justify-center">
-        <div className="grid w-full overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.04] shadow-[0_24px_70px_-32px_rgba(0,0,0,0.6)] lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="mx-auto flex min-h-[calc(100vh-80px)] max-w-265 items-center justify-center">
+        <div className="grid w-full overflow-hidden rounded-[28px] border border-white/10 bg-white/4 shadow-[0_24px_70px_-32px_rgba(0,0,0,0.6)] lg:grid-cols-[0.9fr_1.1fr]">
           <section className="flex flex-col justify-between bg-horizon-soft p-8 sm:p-10">
             <div>
               <Link href="/" className="inline-flex items-center gap-2 text-[13px] font-semibold text-dawn-gold">
@@ -66,9 +66,9 @@ function LoginInner() {
               <h1 className="mt-10 font-display text-[34px] font-semibold leading-tight sm:text-[44px]">
                 Officer dashboard access
               </h1>
-              <p className="mt-5 max-w-[420px] text-[14.5px] leading-relaxed text-mist/70">
-                Case managers sign in here to review submitted reports, assign responsibility,
-                update case status, and keep survivors informed through their private tracking ID.
+              <p className="mt-5 max-w-105 text-[14.5px] leading-relaxed text-mist/70">
+                Sign in to review reports, update cases, assign follow-up,
+                and keep survivors informed.
               </p>
             </div>
 
@@ -84,13 +84,13 @@ function LoginInner() {
           </section>
 
           <section className="bg-mist p-8 text-midnight sm:p-10">
-            <div className="mx-auto max-w-[420px]">
+            <div className="mx-auto max-w-105">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-dawn-gold/20 text-[#a3661f]">
                 <LockKeyhole size={22} />
               </div>
               <h2 className="mt-7 font-display text-[28px] font-semibold">Sign in securely</h2>
               <p className="mt-2 text-[13.5px] leading-relaxed text-ink/55">
-                Dashboard access is limited to the central admin and case managers added by the admin.
+                Dashboard access is limited to approved admins and case managers.
               </p>
 
               <form onSubmit={handleSubmit} className="mt-8 space-y-5">

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { PhoneCall, MapPinned, Users } from "lucide-react";
 
@@ -11,20 +12,22 @@ const items = [
     body: "Call the emergency line for urgent help, any time of day.",
     action: "117",
     href: "tel:117",
+    image: "/images/stopgbv.jpg",
+    imageAlt: "Person reaching out for help by making a phone call, representing access to emergency assistance"
   },
   {
     icon: MapPinned,
     title: "Find nearby support",
     body: "Locate medical, police, legal, counseling, and shelter services near you.",
     action: "View resource map",
-    href: "/assistance",
+    href: "/assistance"
   },
   {
     icon: Users,
     title: "Stay informed privately",
     body: "Use your tracking code to see status updates and linked referrals.",
     action: "Track a case",
-    href: "/track",
+    href: "/track"
   },
 ];
 
@@ -34,7 +37,7 @@ export function SupportTeaser() {
       <div className="container-page relative">
         <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-150">
-            <p className="section-pill mb-4">
+            <p className="mb-4 inline-flex rounded-full bg-dawn-gold px-5 py-2.5 text-[15px] font-extrabold uppercase tracking-wide text-midnight-deep shadow-[0_4px_18px_rgba(245,167,88,0.35)] sm:text-[16px]">
               Beyond reporting
             </p>
             <h2 className="text-balance font-display text-[32px] font-semibold leading-tight text-mist sm:text-[38px]">
@@ -57,6 +60,16 @@ export function SupportTeaser() {
               transition={{ duration: 0.6, delay: i * 0.1 }}
               className="rounded-2xl border border-white/12 bg-white/[0.05] p-7"
             >
+              {it.image && (
+                <Image
+                  src={it.image}
+                  alt={it.imageAlt}
+                  width={400}
+                  height={250}
+                  className="mb-4 rounded-xl object-cover"
+                  priority
+                />
+              )}
               <it.icon size={20} className="text-dawn-soft" strokeWidth={1.8} />
               <h3 className="mt-5 font-display text-[17px] font-semibold text-mist">
                 {it.title}

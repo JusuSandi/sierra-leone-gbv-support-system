@@ -3,14 +3,28 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Bell, LogOut, Search } from "lucide-react";
+import { LanguageToggle } from "@/components/language/LanguageToggle";
 import { getCurrentUser, logoutOfficer, roleLabels } from "@/lib/officers";
+import { useNotifications } from "@/hooks/useNotifications";
 import type { SessionUser } from "@/types";
 import { OfficerAvatar } from "./Badges";
+import { NotificationPanel } from "./NotificationPanel";
 
 export function Topbar({ title, subtitle }: { title: string; subtitle?: string }) {
   const router = useRouter();
   const [user, setUser] = useState<SessionUser | null>(null);
   const [loggingOut, setLoggingOut] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(false);
+
+  const {
+    notifications,
+    unreadCount,
+    loading: notificationsLoading,
+    error: notificationsError,
+    markAllAsRead,
+    markAsRead,
+    deleteNotification,
+  } = useNotifications();
 
   useEffect(() => {
     let active = true;
@@ -47,14 +61,35 @@ export function Topbar({ title, subtitle }: { title: string; subtitle?: string }
           />
         </div>
 
-        <button
-          type="button"
-          className="relative flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 bg-white text-ink/55 transition-colors hover:text-midnight"
-          aria-label="Notifications"
-        >
-          <Bell size={15} />
-          <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-dawn-coral" />
-        </button>
+        <LanguageToggle tone="light" />
+
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => setPanelOpen((prev) => !prev)}
+            className="relative flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 bg-white text-ink/55 transition-colors hover:text-midnight"
+            aria-label="Notifications"
+          >
+            <Bell size={15} />
+            {unreadCount > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-dawn-coral px-1 text-[9px] font-bold text-white">
+                {unreadCount > 99 ? "99+" : unreadCount}
+              </span>
+            )}
+          </button>
+          {panelOpen && (
+            <NotificationPanel
+              notifications={notifications}
+              unreadCount={unreadCount}
+              loading={notificationsLoading}
+              error={notificationsError}
+              onMarkAllAsRead={markAllAsRead}
+              onMarkAsRead={markAsRead}
+              onDelete={deleteNotification}
+              onClose={() => setPanelOpen(false)}
+            />
+          )}
+        </div>
 
         {user && (
           <div className="flex items-center gap-2 rounded-full border border-ink/10 bg-white py-1.5 pl-1.5 pr-2.5">

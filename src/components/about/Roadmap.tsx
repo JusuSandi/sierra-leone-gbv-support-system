@@ -12,10 +12,10 @@ const phases = [
     body: "Descriptive study across Western Area Urban, Freetown 60 respondents including survivors, social workers, and district gender officers, run with partner NGOs.",
   },
   {
-    status: "active" as const,
+    status: "done" as const,
     label: "Phase 2",
     title: "Platform development",
-    body: "Building the four core modules: anonymous reporting, the case-management dashboard, survivor tracking codes, and the emergency resource locator.",
+    body: "Completed the four core modules: anonymous reporting, the case-management dashboard, survivor tracking portal, and emergency resource locator.",
   },
   {
     status: "next" as const,
@@ -50,7 +50,9 @@ export function Roadmap() {
     <section className="bg-midnight-deep py-24">
       <div className="container-page">
         <div className="mb-12 max-w-140">
-          <p className="eyebrow mb-4">Where things stand</p>
+          <p className="mb-4 inline-flex rounded-full bg-dawn-gold px-5 py-2.5 text-[15px] font-extrabold uppercase tracking-wide text-midnight-deep shadow-[0_4px_18px_rgba(245,167,88,0.35)] sm:text-[16px]">
+            Where things stand
+          </p>
           <h2 className="text-balance font-display text-[30px] font-semibold leading-tight text-mist sm:text-[36px]">
             From research to national rollout.
           </h2>
@@ -73,7 +75,6 @@ export function Roadmap() {
                 >
                   <meta.icon
                     size={11}
-                    className={p.status === "active" ? "animate-spin" : ""}
                   />
                   {meta.label}
                 </span>

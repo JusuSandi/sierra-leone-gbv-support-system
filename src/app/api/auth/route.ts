@@ -5,6 +5,7 @@ import { isDatabaseConnectionError } from "@/lib/mongodb";
 import { withApiTiming } from "@/lib/performance";
 import { ensureDefaultAdmin } from "@/lib/seed";
 import { colorForIdentity, getInitials, normalizeEmail } from "@/lib/identity";
+import { rateLimit } from "@/lib/rate-limit";
 import { readJsonBody } from "@/lib/request-json";
 import { serializeSessionUser } from "@/lib/serializers";
 import User from "@/models/User";
@@ -43,6 +44,9 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   return withApiTiming(request, "/api/auth", async () => {
+    const limited = rateLimit(request, "auth:login", { limit: 20, windowMs: 60_000 });
+    if (limited) return limited;
+
     let email = "";
     let password = "";
 

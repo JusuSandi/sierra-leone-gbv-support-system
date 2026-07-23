@@ -1,9 +1,23 @@
 import type { HydratedDocument } from "mongoose";
-import type { CaseReferral, Officer, SessionUser, StoredCase, StoredQuery, SupportService, SystemSettings } from "@/types";
+import type {
+  CaseAppointment,
+  CaseMessage,
+  CaseReferral,
+  Officer,
+  SessionUser,
+  StoredCase,
+  StoredQuery,
+  SupportService,
+  SurvivorAction,
+  SystemSettings,
+} from "@/types";
 import type { ReportFormData } from "@/components/forms/report/types";
 import type { IUser } from "@/models/User";
 import type { ISystemSettings } from "@/models/SystemSettings";
 import type { IService } from "@/models/Service";
+import type { ICaseMessage } from "@/models/CaseMessage";
+import type { ICaseAppointment } from "@/models/CaseAppointment";
+import type { ISurvivorAction } from "@/models/SurvivorAction";
 
 type IdLike = { toString(): string };
 type UserLike = HydratedDocument<IUser> | IUser;
@@ -48,6 +62,18 @@ type ReferralLike = {
 type ServiceLike = Partial<IService> & {
   _id?: IdLike | null;
   seedId?: string | null;
+};
+type MessageLike = Partial<ICaseMessage> & {
+  _id?: IdLike | null;
+  report?: { trackingCode?: string } | IdLike | null;
+};
+type AppointmentLike = Partial<ICaseAppointment> & {
+  _id?: IdLike | null;
+  report?: { trackingCode?: string } | IdLike | null;
+};
+type SurvivorActionLike = Partial<ISurvivorAction> & {
+  _id?: IdLike | null;
+  report?: { trackingCode?: string } | IdLike | null;
 };
 
 function iso(value: Date | string | undefined) {
@@ -197,6 +223,59 @@ export function serializeService(service: ServiceLike): SupportService {
     walkInAllowed: Boolean(service.walkInAllowed),
     createdAt: service.createdAt ? iso(service.createdAt) : undefined,
     updatedAt: service.updatedAt ? iso(service.updatedAt) : undefined,
+  };
+}
+
+export function serializeCaseMessage(message: MessageLike): CaseMessage {
+  const reportId =
+    message.report && typeof message.report === "object" && "trackingCode" in message.report
+      ? message.report.trackingCode
+      : toId(message.report);
+
+  return {
+    id: toId(message._id) ?? "",
+    reportId: reportId ?? "",
+    sender: message.sender ?? "survivor",
+    senderName: message.senderName ?? "",
+    body: message.body ?? "",
+    createdAt: iso(message.createdAt),
+  };
+}
+
+export function serializeCaseAppointment(appointment: AppointmentLike): CaseAppointment {
+  const reportId =
+    appointment.report && typeof appointment.report === "object" && "trackingCode" in appointment.report
+      ? appointment.report.trackingCode
+      : toId(appointment.report);
+
+  return {
+    id: toId(appointment._id) ?? "",
+    reportId: reportId ?? "",
+    serviceName: appointment.serviceName ?? "",
+    scheduledFor: iso(appointment.scheduledFor),
+    location: appointment.location ?? "",
+    notes: appointment.notes ?? "",
+    status: appointment.status ?? "scheduled",
+    createdByName: appointment.createdByName ?? "",
+    createdAt: iso(appointment.createdAt),
+    updatedAt: iso(appointment.updatedAt),
+  };
+}
+
+export function serializeSurvivorAction(action: SurvivorActionLike): SurvivorAction {
+  const reportId =
+    action.report && typeof action.report === "object" && "trackingCode" in action.report
+      ? action.report.trackingCode
+      : toId(action.report);
+
+  return {
+    id: toId(action._id) ?? "",
+    reportId: reportId ?? "",
+    type: action.type ?? "support-received",
+    status: action.status ?? "new",
+    body: action.body ?? "",
+    createdAt: iso(action.createdAt),
+    updatedAt: iso(action.updatedAt),
   };
 }
 

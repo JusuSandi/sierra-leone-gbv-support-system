@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LanguageProvider } from "@/components/language/LanguageProvider";
 import { PagePerformanceLogger } from "@/components/performance/PagePerformanceLogger";
 import "./globals.css";
 
@@ -16,8 +17,10 @@ export default function RootLayout({
   return (
     <html suppressHydrationWarning lang="en" data-scroll-behavior="smooth">
       <body suppressHydrationWarning>
-        <PagePerformanceLogger />
-        {children}
+        <LanguageProvider>
+          <PagePerformanceLogger />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

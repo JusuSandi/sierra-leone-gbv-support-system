@@ -10,20 +10,23 @@ const quickPaths = [
   {
     icon: FileText,
     title: "Report privately",
-    body: "Submit a GBV report without giving your name.",
+    body: "Report without your name.",
     href: "/report",
+    titleClassName: "text-dawn-gold",
   },
   {
     icon: KeyRound,
     title: "Track safely",
-    body: "Use your private code to follow case progress.",
+    body: "Check case progress.",
     href: "/track",
+    titleClassName: "text-mist",
   },
   {
     icon: MapPinned,
-    title: "Get support",
-    body: "Find emergency and referral services near you.",
+    title: "SOS & support",
+    body: "Call or find help nearby.",
     href: "/assistance",
+    titleClassName: "text-mist",
   },
 ];
 
@@ -31,30 +34,21 @@ export function Hero() {
   return (
     <section className="relative min-h-[760px] overflow-hidden bg-midnight-deep lg:min-h-[820px]">
       <Image
-        src="/images/hero-support.jpg"
-        alt="Two hands reaching toward each other, symbolizing support and hope"
+        src="/images/support-gbv.jpg"
+        alt="GBV support awareness image"
         fill
         priority
         sizes="100vw"
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-midnight-deep/72 via-midnight/22 to-dawn-coral/54" />
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(11,14,40,0.9) 0%, rgba(11,14,40,0.68) 42%, rgba(11,14,40,0.24) 72%, rgba(11,14,40,0.06) 100%)",
-        }}
-      />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-midnight-deep/80 to-transparent" />
 
       <div className="container-page relative z-10 flex min-h-[760px] flex-col justify-center py-20 lg:min-h-[820px] lg:py-28">
-        <div className="max-w-[720px]">
+        <div className="hero-readable-copy max-w-[720px]">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/18 bg-midnight-deep/35 px-4 py-1.5 shadow-lg backdrop-blur-sm"
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-midnight-deep/28 px-4 py-1.5 shadow-lg backdrop-blur-[2px]"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-safe-teal animate-pulse-soft" />
             <span className="eyebrow">
@@ -66,7 +60,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease, delay: 0.1 }}
-            className="text-balance font-display text-[43px] font-semibold leading-[1.04] text-mist drop-shadow-[0_5px_22px_rgba(0,0,0,0.65)] sm:text-[58px] lg:text-[72px]"
+            className="text-balance font-display text-[36px] font-semibold leading-[1.08] text-mist drop-shadow-[0_5px_22px_rgba(0,0,0,0.65)] sm:text-[48px] lg:text-[58px]"
           >
             Report privately.
             <br />
@@ -83,9 +77,8 @@ export function Hero() {
             transition={{ duration: 0.8, ease, delay: 0.2 }}
             className="mt-6 max-w-[590px] text-[17px] leading-relaxed text-mist/82 drop-shadow-[0_3px_14px_rgba(0,0,0,0.65)]"
           >
-            A confidential online GBV support system for anonymous reporting,
-            private case tracking, officer follow-up, and connection to medical,
-            legal, counseling, shelter, and emergency services.
+            Report safely, track privately, and connect with medical, legal,
+            counseling, shelter, or emergency support.
           </motion.p>
 
           <motion.div
@@ -103,7 +96,7 @@ export function Hero() {
             </Link>
             <Link
               href="/assistance"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/24 bg-midnight-deep/20 px-7 py-4 text-[15px] font-semibold text-mist shadow-lg backdrop-blur-sm transition-colors hover:bg-white/10"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-midnight-deep/45 px-7 py-4 text-[15px] font-semibold text-mist shadow-lg backdrop-blur-[2px] transition-colors hover:bg-midnight-deep/55"
             >
               Find help near me
             </Link>
@@ -115,27 +108,27 @@ export function Hero() {
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease, delay: 0.58 }}
-          className="mt-14 grid max-w-[980px] grid-cols-1 overflow-hidden rounded-[24px] border border-white/16 bg-white/[0.08] shadow-[0_28px_80px_rgba(0,0,0,0.32)] backdrop-blur-xl sm:grid-cols-3"
+          className="mt-7 grid max-w-[760px] grid-cols-1 overflow-hidden rounded-[14px] border border-white/18 bg-midnight-deep/65 shadow-[0_14px_42px_rgba(0,0,0,0.22)] backdrop-blur-[3px] sm:grid-cols-3 lg:mt-8"
         >
           {quickPaths.map((item) => (
             <Link
               key={item.title}
               href={item.href}
-              className="group flex min-h-[128px] items-start gap-4 border-b border-white/10 p-5 transition-colors hover:bg-white/[0.08] sm:border-b-0 sm:border-r sm:last:border-r-0"
+              className="group flex min-h-[76px] items-start gap-3 border-b border-white/10 p-3.5 transition-colors hover:bg-white/[0.08] sm:min-h-[86px] sm:border-b-0 sm:border-r sm:p-4 sm:last:border-r-0 lg:min-h-[82px]"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-dawn-gold/14 text-dawn-gold">
-                <item.icon size={19} strokeWidth={1.8} />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-dawn-gold/16 text-dawn-gold">
+                <item.icon size={15} strokeWidth={1.9} />
               </span>
               <span>
-                <span className="block font-display text-[18px] font-semibold text-mist">
+                <span className={`block font-display text-[15px] font-semibold leading-snug ${item.titleClassName} sm:text-[16px]`}>
                   {item.title}
                 </span>
-                <span className="mt-1.5 block text-[13px] leading-relaxed text-mist/65">
+                <span className="mt-1 block text-[12.5px] leading-snug text-mist/70">
                   {item.body}
                 </span>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-dawn-soft">
+                <span className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-semibold text-dawn-soft">
                   Open
-                  <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
                 </span>
               </span>
             </Link>
@@ -146,7 +139,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20, rotate: -4 }}
           animate={{ opacity: 1, y: 0, rotate: -4 }}
           transition={{ duration: 0.8, ease, delay: 0.45 }}
-          className="mt-10 w-fit rounded-2xl border border-white/18 bg-midnight-light/88 px-4 py-2.5 shadow-[0_18px_45px_rgba(0,0,0,0.32)] backdrop-blur-md lg:absolute lg:right-12 lg:top-28 lg:mt-0"
+          className="mt-10 w-fit rounded-2xl border border-white/18 bg-midnight-light/70 px-4 py-2.5 shadow-[0_18px_45px_rgba(0,0,0,0.26)] backdrop-blur-[3px] lg:absolute lg:right-12 lg:top-28 lg:mt-0"
         >
           <p className="text-[11px] text-mist/60">Response window</p>
           <p className="font-display text-[15px] font-semibold text-mist">

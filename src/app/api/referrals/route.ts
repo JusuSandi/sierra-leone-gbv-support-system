@@ -6,6 +6,8 @@ import { withApiTiming } from "@/lib/performance";
 import { readJsonBody } from "@/lib/request-json";
 import { serializeReferral } from "@/lib/serializers";
 import { clearServerCache, getOrSetServerCache } from "@/lib/server-cache";
+import { canAccessCase, caseAccessDeniedResponse, isCaseManager } from "@/lib/case-access";
+import { createNotification } from "@/lib/notify";
 import Referral from "@/models/Referral";
 import Report from "@/models/Report";
 
@@ -31,33 +33,45 @@ function isReferralCategory(category: string): category is ReferralCategory {
 
 export async function GET(request: NextRequest) {
   return withApiTiming(request, "/api/referrals", async () => {
-    const { response } = await requireSession(request);
-    if (response) return response;
+    try {
+      const { user, response } = await requireSession(request);
+      if (response) return response;
 
-    const { searchParams } = new URL(request.url);
-    const reportId = searchParams.get("reportId")?.trim();
+      const { searchParams } = new URL(request.url);
+      const reportId = searchParams.get("reportId")?.trim();
 
-    const payload = await getOrSetServerCache(`api:referrals:${searchParams.toString()}`, async () => {
-      await connectToDatabase();
-      const query: Record<string, unknown> = {};
+      const payload = await getOrSetServerCache(`api:referrals:${user!.role}:${user!.id}:${searchParams.toString()}`, async () => {
+        await connectToDatabase();
+        const query: Record<string, unknown> = {};
 
-      if (reportId) {
-        const report = await Report.findOne({ trackingCode: reportId.toUpperCase() });
-        if (!report) return { referrals: [] };
-        query.report = report._id;
-      }
+        if (reportId) {
+          const report = await Report.findOne({ trackingCode: reportId.toUpperCase() });
+          if (!report) return { referrals: [] };
+          if (!canAccessCase(user!, report)) return { referrals: [] };
+          query.report = report._id;
+        } else if (isCaseManager(user)) {
+          const assignedReports = await Report.find({ assignedOfficer: user!.id }).select("_id").lean();
+          query.report = { $in: assignedReports.map((report) => report._id) };
+        }
 
-      const referrals = await Referral.find(query)
-        .populate("report", "trackingCode")
-        .populate("createdBy", "name")
-        .sort({ createdAt: -1 })
-        .limit(200)
-        .lean();
-      return { referrals: referrals.map(serializeReferral) };
-    });
-    return NextResponse.json(payload, {
-      headers: { "Cache-Control": "private, max-age=60, stale-while-revalidate=120" },
-    });
+        const referrals = await Referral.find(query)
+          .populate("report", "trackingCode")
+          .populate("createdBy", "name")
+          .sort({ createdAt: -1 })
+          .limit(200)
+          .lean();
+        return { referrals: referrals.map(serializeReferral) };
+      });
+      return NextResponse.json(payload, {
+        headers: { "Cache-Control": "private, max-age=60, stale-while-revalidate=120" },
+      });
+    } catch (error) {
+      console.error("GET /api/referrals error:", error);
+      return NextResponse.json(
+        { message: "Unable to load referrals." },
+        { status: 500 },
+      );
+    }
   });
 }
 
@@ -99,6 +113,15 @@ export async function POST(request: NextRequest) {
       if (!report) {
         return NextResponse.json({ message: "Case not found." }, { status: 404 });
       }
+      if (!canAccessCase(user!, report)) return caseAccessDeniedResponse();
+
+      const requestedSupport = report.report.supportNeeded ?? [];
+      if (requestedSupport.includes("none") || !requestedSupport.includes(category)) {
+        return NextResponse.json(
+          { message: "Referral category must match the support requested in this case." },
+          { status: 400 },
+        );
+      }
 
       const created = await Referral.create({
         report: report._id,
@@ -115,6 +138,16 @@ export async function POST(request: NextRequest) {
 
       if (!referral) {
         return NextResponse.json({ message: "Referral could not be loaded after creation." }, { status: 500 });
+      }
+
+      // Notify the assigned officer about the new referral
+      if (report.assignedOfficer && String(report.assignedOfficer) !== user!.id) {
+        await createNotification({
+          userId: report.assignedOfficer,
+          title: "New Referral Created",
+          body: `${user!.name} created a ${category} referral to "${serviceName}" for case ${reportId}.`,
+          href: `/dashboard/cases/${encodeURIComponent(reportId)}`,
+        });
       }
 
       return NextResponse.json({ referral: serializeReferral(referral) }, { status: 201 });
